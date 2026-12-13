@@ -2299,7 +2299,7 @@ button.task-chip:hover{border-color:var(--ink);color:var(--ink)}
         <h2 class="sidebar-title">작업 현황</h2>
         <p class="sidebar-sub">작업 중인 사이트 · 규칙 · 승인 항목</p>
       </div>
-      <p class="sidebar-version" id="sidebarVersion">버전 2.16.3</p>
+      <p class="sidebar-version" id="sidebarVersion">버전 2.17.0</p>
       <button id="drawerCloseBtn" type="button" class="drawer-close-btn" aria-label="사이드바 닫기">✕</button>
     </div>
 
@@ -2374,7 +2374,7 @@ button.task-chip:hover{border-color:var(--ink);color:var(--ink)}
       <div class="tool-block" aria-label="업데이트 내역">
         <div class="sidebar-section-head sidebar-card-head">
           <p class="sidebar-section-label">업데이트 내역</p>
-          <span id="patchNotesVersion" class="decision-count">최신 버전 2.16.3</span>
+          <span id="patchNotesVersion" class="decision-count">최신 버전 2.17.0</span>
         </div>
         <button type="button" id="patchNotesOpenBtn" class="patch-notes-open-btn" aria-haspopup="dialog">패치 노트 보기</button>
       </div>
@@ -2711,7 +2711,7 @@ button.task-chip:hover{border-color:var(--ink);color:var(--ink)}
           </div>
         </div>
 
-        <p class="app-version" id="appVersion">버전 2.16.3</p>
+        <p class="app-version" id="appVersion">버전 2.17.0</p>
       </div>
     </div>
   </div>
@@ -3017,7 +3017,7 @@ button.task-chip:hover{border-color:var(--ink);color:var(--ink)}
 // === [SECTION: VERSION-MONTH-NUMBER] ===
 // Supabase 실시간 채팅 설정 (anon 키는 읽기 전용 공개 키입니다. service_role 키는 코드에 넣지 않습니다.)
 // 버전 규칙: 큰 변화 첫 숫자, 기능 추가 가운데, 작은 고침 끝 숫자. 수정할 때마다 올림.
-const APP_VERSION = '2.16.3';
+const APP_VERSION = '2.17.0';
 
 // 목록 조회 페이지네이션: Supabase 기본 상한(1000행)에 닿으면 목록이 조용히
 // 잘리므로 range로 나눠 전부 가져온다. makeQuery는 페이지마다 새 쿼리를
@@ -4730,40 +4730,28 @@ function renderWorkroomRules(registeredRules){
     var pendingList = document.createElement('ul');
     pendingList.className = 'rules-list';
     var pendingRows = pendingRuleRows(registeredRules);
+    var pendingLi = document.createElement('li');
     if(pendingRows.length){
-      pendingRows.forEach(function(row){
-        var li = document.createElement('li');
-        if(row.message_id != null) li.title = '원글 ' + displayMsgRef(row.message_id);
-        var textEl = document.createElement('span');
-        textEl.className = 'rule-pending-text';
-        textEl.textContent = normalizeRuleText(row.text);
-        li.appendChild(textEl);
-        if(typeof adminKey !== 'undefined' && adminKey){
-          var actions = document.createElement('div');
-          actions.className = 'rule-review-actions';
-          var approveBtn = document.createElement('button');
-          approveBtn.type = 'button';
-          approveBtn.className = 'rule-review-btn rule-review-approve';
-          approveBtn.textContent = '승인';
-          approveBtn.setAttribute('aria-label', '규칙 승인: ' + normalizeRuleText(row.text));
-          var rejectBtn = document.createElement('button');
-          rejectBtn.type = 'button';
-          rejectBtn.className = 'rule-review-btn rule-review-reject';
-          rejectBtn.textContent = '거부';
-          rejectBtn.setAttribute('aria-label', '규칙 거부: ' + normalizeRuleText(row.text));
-          approveBtn.addEventListener('click', function(){ reviewPendingRule(row, 'approved', approveBtn, rejectBtn); });
-          rejectBtn.addEventListener('click', function(){ reviewPendingRule(row, 'rejected', approveBtn, rejectBtn); });
-          actions.appendChild(approveBtn);
-          actions.appendChild(rejectBtn);
-          li.appendChild(actions);
-        }
-        pendingList.appendChild(li);
+      var pendingText = document.createElement('span');
+      pendingText.className = 'rule-pending-text';
+      pendingText.textContent = '규칙 승인 대기 ' + pendingRows.length + '개는 채팅에서 보고 승인해요.';
+      pendingLi.appendChild(pendingText);
+      var chatBtn = document.createElement('button');
+      chatBtn.type = 'button';
+      chatBtn.className = 'rule-review-btn rule-review-approve';
+      chatBtn.textContent = '채팅에서 보기';
+      chatBtn.addEventListener('click', function(){
+        if(typeof toggleViewFilter === 'function' && viewFilter !== 'rulePending') toggleViewFilter('rulePending');
+        if(typeof closeMobileDrawer === 'function') closeMobileDrawer();
       });
+      var actions = document.createElement('div');
+      actions.className = 'rule-review-actions';
+      actions.appendChild(chatBtn);
+      pendingLi.appendChild(actions);
     }else{
-      var pendingEmpty = document.createElement('li');
-      pendingEmpty.textContent = '규칙 승인 대기 중인 글이 없어요.';
-      pendingList.appendChild(pendingEmpty);
+      pendingLi.textContent = '규칙 승인 대기 중인 글이 없어요.';
     }
+    pendingList.appendChild(pendingLi);
     pendingBlock.appendChild(pendingTitle);
     pendingBlock.appendChild(pendingList);
     allList.appendChild(pendingBlock);
@@ -4815,6 +4803,7 @@ function reviewPendingRule(row, decision, approveBtn, rejectBtn){
       }
     }
     renderWorkroomRules(currentData && currentData.rules);
+    if(currentData && typeof renderMonthData === 'function') renderMonthData(currentData, {preserveScroll: true});
     if(typeof refreshRulesOnly === 'function') refreshRulesOnly();
   }).catch(function(e){
     approveBtn.disabled = false;
@@ -5015,7 +5004,9 @@ function renderDecisionList(messages){
     box.appendChild(empty);
     return;
   }
-  list.slice(0, 5).forEach(function(m){
+  var orderedList = list.filter(function(m){ return approvalWorkStatusOf(m) === 'in_progress'; })
+    .concat(list.filter(function(m){ return approvalWorkStatusOf(m) !== 'in_progress'; }));
+  orderedList.slice(0, Math.max(5, orderedList.filter(function(m){ return approvalWorkStatusOf(m) === 'in_progress'; }).length)).forEach(function(m){
     var approved = effectiveApprovalStatus(m) === 'approved';
     var workStatus = approvalWorkStatusOf(m);
     var card = document.createElement('div');
@@ -5586,6 +5577,32 @@ function buildApprovalBar(m){
   }
   return bar;
 }
+function buildRuleApprovalBar(m){
+  if(!isRulePending(m)) return null;
+  var row = ruleRowForMessage(m);
+  if(!row) return null;
+  var bar = document.createElement('div');
+  bar.className = 'approval-bar rule-approval-bar';
+  var badge = document.createElement('span');
+  badge.className = 'approval-badge pending';
+  badge.textContent = '규칙 승인 대기';
+  bar.appendChild(badge);
+  if(CURRENT_MONTH === CURRENT_MONTH_FILE && typeof adminKey !== 'undefined' && adminKey){
+    var okBtn = document.createElement('button');
+    okBtn.type = 'button';
+    okBtn.className = 'approval-btn approve';
+    okBtn.textContent = '규칙 승인';
+    var noBtn = document.createElement('button');
+    noBtn.type = 'button';
+    noBtn.className = 'approval-btn reject';
+    noBtn.textContent = '규칙 거부';
+    okBtn.addEventListener('click', function(){ reviewPendingRule(row, 'approved', okBtn, noBtn); });
+    noBtn.addEventListener('click', function(){ reviewPendingRule(row, 'rejected', okBtn, noBtn); });
+    bar.appendChild(okBtn);
+    bar.appendChild(noBtn);
+  }
+  return bar;
+}
 // 안 읽은 사람 수 (카카오톡식 숫자): 글쓴이 제외, last_read_id가 글 id보다 작은 사람 수
 function buildLastReadByName(readState){
   var lastByName = {};
@@ -5916,6 +5933,10 @@ function syncSettingsFilterUi(){
   if(myCommentsBtn) myCommentsBtn.classList.toggle('active', viewFilter === 'myComments');
   if(mentionsBtn) mentionsBtn.classList.toggle('active', viewFilter === 'mentions');
   if(approvalPendingBtn) approvalPendingBtn.classList.toggle('active', viewFilter === 'approvalPending');
+  var rulePendingBtn = document.getElementById('rulePendingBtn');
+  if(rulePendingBtn) rulePendingBtn.classList.toggle('active', viewFilter === 'rulePending');
+  var rulePendingState = document.getElementById('rulePendingState');
+  if(rulePendingState && viewFilter === 'rulePending') rulePendingState.textContent = '보는 중';
   if(myCommentsState) myCommentsState.textContent = viewFilter === 'myComments' ? '보는 중' : '';
   if(mentionsState) mentionsState.textContent = viewFilter === 'mentions' ? '보는 중' : '';
   if(approvalPendingState){
@@ -5933,7 +5954,7 @@ function syncSettingsFilterUi(){
   }
   if(typeof syncDecisionSegmentUi === 'function') syncDecisionSegmentUi();
   if(settingsOpenBtn){
-    settingsOpenBtn.classList.toggle('has-active', viewFilter === 'myComments' || viewFilter === 'mentions' || viewFilter === 'approvalPending' || viewFilter === 'decisions');
+    settingsOpenBtn.classList.toggle('has-active', viewFilter === 'myComments' || viewFilter === 'mentions' || viewFilter === 'approvalPending' || viewFilter === 'decisions' || viewFilter === 'rulePending');
   }
 }
 
@@ -6336,6 +6357,10 @@ var renderMonthData = function(data, opts){
       displayMsgs = (data.messages || []).filter(isApprovalPending);
       replyFilterText.textContent = '승인 대기 글 ' + displayMsgs.length + '개 모아보는 중';
       replyFilterBar.classList.add('show');
+    }else if(viewFilter === 'rulePending'){
+      displayMsgs = (data.messages || []).filter(function(m){ return isRulePending(m); });
+      replyFilterText.textContent = '규칙 승인 대기 글 ' + displayMsgs.length + '개 모아보는 중';
+      replyFilterBar.classList.add('show');
     }else if(viewFilter === 'decisions'){
       displayMsgs = (data.messages || []).filter(isDecisionMessage);
       replyFilterText.textContent = '승인 항목 글 ' + displayMsgs.length + '개 모아보는 중 (승인 완료·고정)';
@@ -6354,6 +6379,7 @@ var renderMonthData = function(data, opts){
         (viewFilter === 'myComments' ? '내 채팅에 달린 댓글이 아직 없어요' :
          viewFilter === 'mentions' ? '언급된 채팅이 아직 없어요' :
          viewFilter === 'approvalPending' ? '승인 대기 중인 글이 없어요' :
+         viewFilter === 'rulePending' ? '규칙 승인 대기 중인 글이 없어요' :
          viewFilter === 'decisions' ? '승인 항목 글이 아직 없어요' :
          '이 달 대화가 아직 없어요') + '</p>';
     }
@@ -6470,6 +6496,12 @@ var renderMonthData = function(data, opts){
         pill.textContent = '승인 대기';
         d.insertBefore(pill, d.querySelector('.text'));
       }
+      if(isRulePending(m)){
+        var rulePill = document.createElement('div');
+        rulePill.className = 'proposal-pill rule-pending-pill';
+        rulePill.textContent = '규칙 승인 대기';
+        d.insertBefore(rulePill, d.querySelector('.text'));
+      }
       var replyInfo = m.reply_to ? resolveReplyTarget(m.reply_to, data.messages, m.id) : null;
       if(replyInfo){
         var q = document.createElement('div');
@@ -6578,6 +6610,8 @@ var renderMonthData = function(data, opts){
       if(submeta.childNodes.length) col.appendChild(submeta);
       var approvalBar = buildApprovalBar(m);
       if(approvalBar) col.appendChild(approvalBar);
+      var ruleBar = buildRuleApprovalBar(m);
+      if(ruleBar) col.appendChild(ruleBar);
       var taskRowEl = buildTaskRow(m);
       if(taskRowEl) col.appendChild(taskRowEl);
       var ackRowEl = buildAckRow(m);
@@ -6633,7 +6667,8 @@ var renderMonthData = function(data, opts){
         (data.acks || []).filter(function(a){ return a && a.message_id === m.id; }),
         isAckedByMe(m.id), isLaterCheck(m.id), !!expandedComments[m.id], !!closedMsgIds[m.id],
         allMessagesCollapsed, viewFilter, CURRENT_MONTH, myName, displayMsgNumber(m),
-        isLeaderName(canonicalMemberName(m.author)), !!adminKey
+        isLeaderName(canonicalMemberName(m.author)), !!adminKey,
+        (function(){ var r = ruleRowForMessage(m); return r ? r.id + ':' + ruleRowStatus(r) : ''; })()
       ]);
       dayGroup.rows.push(row);
       (approvalNoticesMap[m.id] || []).forEach(function(notice){
@@ -9244,18 +9279,7 @@ function toggleViewFilter(kind){
 document.getElementById('myCommentsBtn').addEventListener('click', function(){ toggleViewFilter('myComments'); });
 document.getElementById('mentionsBtn').addEventListener('click', function(){ toggleViewFilter('mentions'); });
 document.getElementById('approvalPendingBtn').addEventListener('click', function(){ toggleViewFilter('approvalPending'); });
-document.getElementById('rulePendingBtn').addEventListener('click', function(){
-  closeSettingsModal(false);
-  openSidebarPanel();
-  var rulesBody = document.getElementById('rulesBody');
-  var collapseBtn = document.getElementById('rulesCollapseBtn');
-  if(rulesBody && rulesBody.hidden && collapseBtn) collapseBtn.click();
-  expandWorkroomRules();
-  setTimeout(function(){
-    var block = document.getElementById('rulesPendingBlock');
-    if(block) block.scrollIntoView({behavior: 'smooth', block: 'start'});
-  }, 60);
-});
+document.getElementById('rulePendingBtn').addEventListener('click', function(){ toggleViewFilter('rulePending'); closeMobileDrawer(); });
 document.getElementById('headerMentionsBtn').addEventListener('click', function(){ toggleViewFilter('mentions'); });
 document.getElementById('decisionFilterOffBtn').addEventListener('click', function(){
   if(viewFilter !== 'decisions') return;
@@ -11043,6 +11067,14 @@ subscribeRealtime();
 // 패치 노트 데이터와 표시. 새 버전을 낼 때 이 파일 맨 위에 항목을 추가한다.
 // 내용은 이해하기 쉽게, 뭐가 바뀌었는지만 딱딱 적는다. (새 기능/개선/수정)
 var PATCH_NOTES = [
+  { version: '2.17.0', date: '2026-12-14', sections: {
+    '새 기능': [
+      '규칙 승인 대기 모아보기를 누르면 채팅에서 규칙 글만 모아 보고, 채팅에서 바로 규칙 승인·거부 가능'
+    ],
+    '개선': [
+      '승인 항목 목록에서 진행 중인 항목을 먼저 보여 작업 완료로 바꾸기 버튼을 찾기 쉽게 함'
+    ]
+  } },
   { version: '2.16.3', date: '2026-12-14', sections: {
     '개선': [
       '규칙 카드 내용을 요약해서 다듬고, 승인된 새 규칙을 카드에 반영'
