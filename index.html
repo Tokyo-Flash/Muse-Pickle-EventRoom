@@ -1016,7 +1016,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 .bubble{
   position:relative;
   z-index:1;
-  touch-action:pan-y;
+  touch-action:pan-y;content-visibility:auto;contain-intrinsic-size:auto 80px;
   max-width:100%;
   border-radius:14px;
   padding:8px 12px;
@@ -2278,7 +2278,7 @@ button.task-chip:hover{border-color:var(--ink);color:var(--ink)}
         <h2 class="sidebar-title">작업 현황</h2>
         <p class="sidebar-sub">작업 중인 사이트 · 규칙 · 승인 항목</p>
       </div>
-      <p class="sidebar-version" id="sidebarVersion">버전 2.15.13</p>
+      <p class="sidebar-version" id="sidebarVersion">버전 2.15.14</p>
       <button id="drawerCloseBtn" type="button" class="drawer-close-btn" aria-label="사이드바 닫기">✕</button>
     </div>
 
@@ -2353,7 +2353,7 @@ button.task-chip:hover{border-color:var(--ink);color:var(--ink)}
       <div class="tool-block" aria-label="업데이트 내역">
         <div class="sidebar-section-head sidebar-card-head">
           <p class="sidebar-section-label">업데이트 내역</p>
-          <span id="patchNotesVersion" class="decision-count">최신 버전 2.15.13</span>
+          <span id="patchNotesVersion" class="decision-count">최신 버전 2.15.14</span>
         </div>
         <button type="button" id="patchNotesOpenBtn" class="patch-notes-open-btn" aria-haspopup="dialog">패치 노트 보기</button>
       </div>
@@ -2690,7 +2690,7 @@ button.task-chip:hover{border-color:var(--ink);color:var(--ink)}
           </div>
         </div>
 
-        <p class="app-version" id="appVersion">버전 2.15.13</p>
+        <p class="app-version" id="appVersion">버전 2.15.14</p>
       </div>
     </div>
   </div>
@@ -2996,7 +2996,7 @@ button.task-chip:hover{border-color:var(--ink);color:var(--ink)}
 // === [SECTION: VERSION-MONTH-NUMBER] ===
 // Supabase 실시간 채팅 설정 (anon 키는 읽기 전용 공개 키입니다. service_role 키는 코드에 넣지 않습니다.)
 // 버전 규칙: 큰 변화 첫 숫자, 기능 추가 가운데, 작은 고침 끝 숫자. 수정할 때마다 올림.
-const APP_VERSION = '2.15.13';
+const APP_VERSION = '2.15.14';
 
 // 목록 조회 페이지네이션: Supabase 기본 상한(1000행)에 닿으면 목록이 조용히
 // 잘리므로 range로 나눠 전부 가져온다. makeQuery는 페이지마다 새 쿼리를
@@ -3597,7 +3597,7 @@ function photoImgHtml(u){
     if(displayW * size.h / size.w > 360) displayW = Math.max(1, Math.round(360 * size.w / size.h));
     attrs = ' width="' + size.w + '" height="' + size.h + '" data-photo-reserved="1" style="width:min(' + displayW + 'px,100%);aspect-ratio:' + size.w + ' / ' + size.h + '"';
   }
-  return '<span class="msg-photo"><img src="' + escAttr(u) + '" alt="첨부 사진" loading="lazy" data-photo-src="' + escAttr(u) + '"' + attrs + '></span>';
+  return '<span class="msg-photo"><img src="' + escAttr(u) + '" alt="첨부 사진" loading="lazy" decoding="async" data-photo-src="' + escAttr(u) + '"' + attrs + '></span>';
 }
 // 가벼운 마크다운: 코드블록(```), 인라인 코드(`), 굵게(**), URL, #번호 참조 처리.
 function renderInline(segment){
@@ -10665,6 +10665,11 @@ subscribeRealtime();
 // 패치 노트 데이터와 표시. 새 버전을 낼 때 이 파일 맨 위에 항목을 추가한다.
 // 내용은 이해하기 쉽게, 뭐가 바뀌었는지만 딱딱 적는다. (새 기능/개선/수정)
 var PATCH_NOTES = [
+  { version: '2.15.14', date: '2026-12-14', sections: {
+    '개선': [
+      '버벅임 줄이기'
+    ]
+  }},
   { version: '2.15.13', date: '2026-12-13', sections: {
     '개선': [
       '새 버전 확인을 작은 파일로 바꿔 데이터 사용량 감소'
