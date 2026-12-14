@@ -759,9 +759,9 @@ button.decision-work-toggle:hover{border-color:#14508c}
 #messages{user-select:text;-webkit-user-select:text}
 .bubble .text,.reply-quote,.comment-item{user-select:text;-webkit-user-select:text;-webkit-touch-callout:default}
 .msg-meta,.msg-submeta,.msg-side-meta,.day-group-header-wrap,.date-divider,.approval-notice,.unread-divider{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.date-divider{display:flex;align-items:center;gap:10px;margin:10px 0 2px;color:var(--ink-muted);font-size:12px;font-weight:600;user-select:none;-webkit-user-select:none}
-.date-divider::before,.date-divider::after{content:'';flex:1;border-top:1px solid var(--border)}
-.date-divider span{background:var(--paper-deep);border:1px solid var(--border);border-radius:999px;padding:3px 12px;white-space:nowrap}
+.date-divider{display:flex;align-items:center;gap:10px;margin:28px 0 20px;color:#ffffff;font-size:13px;font-weight:800;user-select:none;-webkit-user-select:none}
+.date-divider::before,.date-divider::after{content:'';flex:1;height:2px;border-top:2px solid #8f9a8d;opacity:1}
+.date-divider span{background:#5b6b5d;border:1px solid #5b6b5d;border-radius:999px;padding:6px 14px;color:#ffffff;font-size:13px;font-weight:800;line-height:1.4;box-shadow:0 2px 6px rgba(0,0,0,.18);white-space:nowrap}
 /* 승인·반려 공지: 날짜 구분선과 분리, 눈에 띄는 색 */
 .approval-notice{display:flex;align-items:center;gap:10px;margin:12px 0 4px;font-size:12.5px;font-weight:700;user-select:none;-webkit-user-select:none}
 .approval-notice::before,.approval-notice::after{content:'';flex:1;border-top:2px solid}
@@ -3084,7 +3084,7 @@ button.task-chip:hover{border-color:var(--ink);color:var(--ink)}
 // === [SECTION: VERSION-MONTH-NUMBER] ===
 // Supabase 실시간 채팅 설정 (anon 키는 읽기 전용 공개 키입니다. service_role 키는 코드에 넣지 않습니다.)
 // 버전 규칙: 큰 변화 첫 숫자, 기능 추가 가운데, 작은 고침 끝 숫자. 수정할 때마다 올림.
-const APP_VERSION = '1.6.3';
+const APP_VERSION = '1.6.4';
 
 // 목록 조회 페이지네이션: Supabase 기본 상한(1000행)에 닿으면 목록이 조용히
 // 잘리므로 range로 나눠 전부 가져온다. makeQuery는 페이지마다 새 쿼리를
