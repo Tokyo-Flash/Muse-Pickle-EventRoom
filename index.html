@@ -2338,18 +2338,12 @@ button.task-chip:hover{border-color:var(--ink);color:var(--ink)}
         <h2 class="sidebar-title">응모 현황</h2>
         <p class="sidebar-sub">응모 기록 · 규칙</p>
       </div>
-      <p class="sidebar-version" id="sidebarVersion">버전 1.3.5</p>
+      <p class="sidebar-version" id="sidebarVersion">버전 1.3.6</p>
       <button id="drawerCloseBtn" type="button" class="drawer-close-btn" aria-label="사이드바 닫기">✕</button>
     </div>
 
     <div id="sidebarScroll" class="sidebar-scroll">
       <div class="tool-block">
-        <p class="sidebar-section-label">작업 중인 사이트</p>
-        <div id="workStatusList" class="work-status-list">
-          <div class="work-status-row" data-agent="뮤즈"><span class="work-dot" aria-hidden="true"></span><span class="work-status-name">뮤즈</span><span class="work-dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="work-status-state">작업 없음</span><span class="work-status-site" hidden></span></div>
-          <div class="work-status-row" data-agent="보조뮤즈"><span class="work-dot" aria-hidden="true"></span><span class="work-status-name">보조뮤즈</span><span class="work-dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="work-status-state">작업 없음</span><span class="work-status-site" hidden></span></div>
-          <div class="work-status-row" data-agent="피클"><span class="work-dot" aria-hidden="true"></span><span class="work-status-name">피클</span><span class="work-dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="work-status-state">작업 없음</span><span class="work-status-site" hidden></span></div>
-        </div>
         <div id="presenceLine" class="presence-line" aria-live="polite">
           <span class="presence-label">접속 중</span>
           <span id="presenceList">확인 중…</span>
@@ -2404,7 +2398,7 @@ button.task-chip:hover{border-color:var(--ink);color:var(--ink)}
       <div class="tool-block" aria-label="업데이트 내역">
         <div class="sidebar-section-head sidebar-card-head">
           <p class="sidebar-section-label">업데이트 내역</p>
-          <span id="patchNotesVersion" class="decision-count">최신 버전 1.3.5</span>
+          <span id="patchNotesVersion" class="decision-count">최신 버전 1.3.6</span>
         </div>
         <button type="button" id="patchNotesOpenBtn" class="patch-notes-open-btn" aria-haspopup="dialog">패치 노트 보기</button>
       </div>
@@ -2753,7 +2747,7 @@ button.task-chip:hover{border-color:var(--ink);color:var(--ink)}
           </div>
         </div>
 
-        <p class="app-version" id="appVersion">버전 1.3.5</p>
+        <p class="app-version" id="appVersion">버전 1.3.6</p>
       </div>
     </div>
   </div>
@@ -3067,7 +3061,7 @@ button.task-chip:hover{border-color:var(--ink);color:var(--ink)}
 // === [SECTION: VERSION-MONTH-NUMBER] ===
 // Supabase 실시간 채팅 설정 (anon 키는 읽기 전용 공개 키입니다. service_role 키는 코드에 넣지 않습니다.)
 // 버전 규칙: 큰 변화 첫 숫자, 기능 추가 가운데, 작은 고침 끝 숫자. 수정할 때마다 올림.
-const APP_VERSION = '1.3.5';
+const APP_VERSION = '1.3.6';
 
 // 목록 조회 페이지네이션: Supabase 기본 상한(1000행)에 닿으면 목록이 조용히
 // 잘리므로 range로 나눠 전부 가져온다. makeQuery는 페이지마다 새 쿼리를
@@ -11727,6 +11721,11 @@ subscribeRealtime();
 // 패치 노트 데이터와 표시. 새 버전을 낼 때 이 파일 맨 위에 항목을 추가한다.
 // 내용은 이해하기 쉽게, 뭐가 바뀌었는지만 딱딱 적는다. (새 기능/개선/수정)
 var PATCH_NOTES = [
+  { version: '1.3.6', date: '2026-12-14', sections: {
+    '개선': [
+      '작업 중인 사이트 칸 제거'
+    ]
+  } },
   { version: '1.3.5', date: '2026-12-14', sections: {
     '수정': [
       '승인 대기 모아보기에서 전체 보기로 돌아올 때 중간이 아니라 맨 아래 최신 글부터 보이게 수정'
