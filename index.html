@@ -5452,14 +5452,14 @@ function parseEntryRecordsFromMessage(m){
 }
 function collectEntryRecords(messages){
   var grouped = {assistant: [], muse: [], pickle: []};
-  var seen = {assistant: {}, muse: {}, pickle: {}};
+  var seenByUrl={};var seenByTitle={};function normEntryUrl(u){try{var x=new URL(u);x.hash='';['utm_source','utm_medium','utm_campaign','utm_term','utm_content','fbclid','gclid'].forEach(function(p){x.searchParams.delete(p);});return (x.protocol+'//'+x.host+x.pathname.replace(/\/+$/,'')+(x.search||'')).toLowerCase();}catch(e){return String(u||'').trim().toLowerCase().replace(/\/+$/,'');}}function entryRecordUrl(item){var src=String((item&&item.line)||'')+' '+String((item&&item.title)||'');var m=src.match(/https?:\/\/[^\s<>"')\]]+/i);return m?normEntryUrl(m[0].replace(/[.,;]+$/,'')):'';}
   var order = 0;
   (messages || []).slice().sort(function(a, b){ return (a.id || 0) - (b.id || 0); }).forEach(function(m){
     var key = entryRecordAuthorKey(m && m.author);
     if(!key) return;
     parseEntryRecordsFromMessage(m).forEach(function(item){
       var norm = item.title.replace(/[\s·・\-_()（）\[\]]/g, '').toLowerCase();
-      var prev = seen[key][norm];
+      var urlKey = entryRecordUrl(item); var prev = urlKey ? seenByUrl[urlKey] : null; if(!prev && seenByTitle[norm] && (!urlKey || !seenByTitle[norm].__urlKey)) prev = seenByTitle[norm]; if(prev && urlKey && !prev.__urlKey){ prev.__urlKey = urlKey; seenByUrl[urlKey] = prev; }
       if(prev){
         // 같은 이벤트가 다시 나오면 더 확실한 상태(완료 > 확실하지 않음 > 못 함)로 맞춘다
         if(ENTRY_RECORD_STATUS_PRIORITY[item.status] > ENTRY_RECORD_STATUS_PRIORITY[prev.status] || (item.status === 'done' && /당첨(?!\s*(?:자|발표)|됐을)/.test(item.line || ''))){
@@ -5470,7 +5470,7 @@ function collectEntryRecords(messages){
         return;
       }
       item.order = order++;
-      seen[key][norm] = item;
+      item.__urlKey = urlKey; if(urlKey) seenByUrl[urlKey] = item; if(!seenByTitle[norm]) seenByTitle[norm] = item;
       grouped[key].push(item);
     });
   });
