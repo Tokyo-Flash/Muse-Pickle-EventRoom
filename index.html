@@ -3165,7 +3165,7 @@ function monthNumberMaps(messages, month){
   var legacy = !!ym && ym < MONTH_NUMBER_START;
   var byId = {}, bySeq = {};
   sorted.forEach(function(m, idx){
-    var seq = useStored ? Number(m.month_seq) : (legacy ? Number(m.id) : idx + 1);
+    var seq = legacy ? Number(m.id) : (useStored ? Number(m.month_seq) : idx + 1);
     byId[m.id] = seq;
     bySeq[seq] = m.id;
   });
@@ -3269,7 +3269,7 @@ function refreshExternalMsgRefs(data, month){
       var changed = false;
       (res.data || []).forEach(function(row){
         if(!row || row.id == null) return;
-        var seq = Number(row.month_seq);
+        var seq = (row.month && row.month < MONTH_NUMBER_START) ? Number(row.id) : Number(row.month_seq);
         if(!isFinite(seq) || seq <= 0){
           seq = (row.month && row.month < MONTH_NUMBER_START) ? Number(row.id) : null;
         }
@@ -5311,8 +5311,8 @@ function renderLaterCheckList(){
     var idEl = document.createElement('span');
     idEl.className = 'decision-item-id';
     idEl.textContent = (it.month && it.month !== CURRENT_MONTH && it.seq != null)
-      ? '#' + parseInt(String(it.month).slice(5, 7), 10) + '월-' + it.seq
-      : '#' + (it.seq != null ? it.seq : it.id);
+      ? '#' + parseInt(String(it.month).slice(5, 7), 10) + '월-' + (it.month < MONTH_NUMBER_START ? it.id : it.seq)
+      : '#' + (it.month && it.month < MONTH_NUMBER_START ? it.id : (it.seq != null ? it.seq : it.id));
     item.appendChild(preview);
     item.appendChild(idEl);
     var removeBtn = document.createElement('button');
@@ -5344,7 +5344,7 @@ function renderLaterCheckList(){
       var it = null;
       laterCheckItems.forEach(function(x){ if(Number(x.id) === id) it = x; });
       if(it && it.month && it.month !== CURRENT_MONTH && it.seq != null){
-        jumpToMonthMessage(it.month, it.seq);
+        jumpToMonthMessage(it.month, it.month < MONTH_NUMBER_START ? it.id : it.seq);
       }else if(typeof jumpToMessage === 'function'){
         jumpToMessage(id);
       }
