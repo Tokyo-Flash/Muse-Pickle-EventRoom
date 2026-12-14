@@ -2411,11 +2411,6 @@ button.task-chip:hover{border-color:var(--ink);color:var(--ink)}
         <button id="headerMentionsBtn" type="button" class="header-icon-btn" aria-label="언급된 글만 보기" aria-pressed="false" title="언급된 글만 보기">
           <span class="at-icon" aria-hidden="true">@</span>
         </button>
-        <button id="pinnedListOpenBtn" type="button" class="header-icon-btn" aria-label="고정 글 목록 열기" aria-haspopup="dialog" title="고정 글 목록">
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12.5 3.5l4 4-1.8 1.8-1-.3-3.2 3.2.5 2.3-1.4 1.4-2.8-2.8-3.3 3.4-.7-.7 3.4-3.3-2.8-2.8 1.4-1.4 2.3.5 3.2-3.2-.3-1z"></path>
-          </svg>
-        </button>
         <button id="searchOpenBtn" type="button" class="header-icon-btn" aria-label="채팅 검색" title="채팅 검색">
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="9" cy="9" r="5.5"></circle>
@@ -7578,7 +7573,6 @@ function unpinMessage(msgId, btn){
       }
     });
 }
-document.getElementById('pinnedListOpenBtn').addEventListener('click', openPinnedList);
 pinnedListCloseBtn.addEventListener('click', function(){ closePinnedList(true); });
 pinnedListOverlay.addEventListener('click', function(e){
   if(e.target === pinnedListOverlay) closePinnedList(true);
