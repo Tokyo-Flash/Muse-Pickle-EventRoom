@@ -3390,7 +3390,7 @@ function refreshExternalMsgRefs(data, month){
 var SUPABASE_URL = 'https://nizlmkazhogdtnqarwgc.supabase.co';
 var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5pemxta2F6aG9nZHRucWFyd2djIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwMTUwOTMsImV4cCI6MjExMjU5MTA5M30.fr8E4rMOQj7XqBiMz-znAkjE8Xhd8PGxk4iDAVYewnU';
 var sb = null;
-try{ if(window.supabase) sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); }catch(e){ sb = null; }
+try{ if(window.supabase) sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { db: { schema: 'eventroom' } }); }catch(e){ sb = null; }
 
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function escAttr(s){return esc(s).replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
@@ -4344,7 +4344,7 @@ function refreshPollVotesOnly(){
 
 // === [SECTION: MONTH-SIDEBAR-RULES-KANBAN] ===
 // 월 선택 및 상태
-var AVAILABLE_MONTHS = ['2026-11', '2026-12'];
+var AVAILABLE_MONTHS = ['2026-12'];
 var CURRENT_MONTH_FILE = currentMonthString();
 var CURRENT_MONTH = CURRENT_MONTH_FILE;
 if(AVAILABLE_MONTHS.indexOf(CURRENT_MONTH_FILE) === -1){
