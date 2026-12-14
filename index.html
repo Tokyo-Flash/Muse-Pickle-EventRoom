@@ -195,6 +195,12 @@ button.decision-work-toggle:hover{border-color:#14508c}
 .decision-work-done-btn:hover{border-color:#1f7a4d}
 .decision-work-done-btn[hidden]{display:none}
 .decision-work-meta{margin-top:3px;font-size:11px;color:var(--ink-muted)}
+/* 응모 기록 모아보기 (사이드바, decision-* 재사용) */
+.entry-author-head{display:flex;align-items:baseline;gap:6px;margin:8px 0 2px}
+.entry-author-head:first-child{margin-top:0}
+.entry-author-name{font-size:12.5px;font-weight:700;color:var(--ink)}
+.entry-author-count{font-size:11px;color:var(--ink-muted);font-variant-numeric:tabular-nums}
+.entry-record-item .decision-item-text{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
 /* 나중에 확인 (말풍선 표시 + 사이드바 모아보기) */
 .later-check-row{display:flex;margin:3px 2px 0}
 .later-check-mark{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border:1px solid var(--border-strong);border-radius:999px;background:var(--paper);color:var(--ink-sub);font-size:11px;font-weight:700;line-height:1.6;user-select:none;-webkit-user-select:none}
@@ -2293,13 +2299,13 @@ button.task-chip:hover{border-color:var(--ink);color:var(--ink)}
   <div id="drawerBackdrop" class="drawer-backdrop" aria-hidden="true"></div>
 
   <!-- 왼쪽 사이드바 (아이패드/PC 고정·접기 가능, 아이폰 드로어) -->
-  <aside id="sidebar" class="sidebar" aria-label="작업 중인 사이트, 규칙 및 승인 항목">
+  <aside id="sidebar" class="sidebar" aria-label="응모 기록과 규칙">
     <div class="sidebar-head">
       <div>
-        <h2 class="sidebar-title">작업 현황</h2>
-        <p class="sidebar-sub">작업 중인 사이트 · 규칙 · 승인 항목</p>
+        <h2 class="sidebar-title">응모 현황</h2>
+        <p class="sidebar-sub">응모 기록 · 규칙</p>
       </div>
-      <p class="sidebar-version" id="sidebarVersion">버전 2.17.3</p>
+      <p class="sidebar-version" id="sidebarVersion">버전 1.1.0</p>
       <button id="drawerCloseBtn" type="button" class="drawer-close-btn" aria-label="사이드바 닫기">✕</button>
     </div>
 
@@ -2343,38 +2349,23 @@ button.task-chip:hover{border-color:var(--ink);color:var(--ink)}
         </div>
       </div>
 
-      <div class="tool-block">
+      <div class="tool-block" aria-label="응모 기록 모아보기">
         <div class="decision-head">
           <div class="decision-head-row">
-            <p class="sidebar-section-label">승인 항목</p>
-            <button type="button" id="decisionCollapseBtn" class="decision-collapse-btn" aria-expanded="true" aria-controls="decisionList" aria-label="승인 항목 목록 접기">접기</button>
+            <p class="sidebar-section-label">응모 기록 모아보기</p>
+            <button type="button" id="entryRecordsCollapseBtn" class="decision-collapse-btn" aria-expanded="true" aria-controls="entryRecordList" aria-label="응모 기록 모아보기 접기">접기</button>
           </div>
-          <p id="decisionCount" class="decision-count"></p>
-          <div class="decision-segment" role="group" aria-label="승인 항목 보기 방식">
-            <button type="button" id="decisionFilterOffBtn" class="decision-segment-btn active" aria-pressed="true">목록</button>
-            <button type="button" id="decisionFilterOnBtn" class="decision-segment-btn" aria-pressed="false">채팅에서 보기</button>
-          </div>
+          <p id="entryRecordCount" class="decision-count"></p>
         </div>
-        <div id="decisionList" class="decision-list">
-          <p class="decision-empty">승인 완료되거나 고정된 글이 아직 없어요.</p>
-        </div>
-      </div>
-
-      <div class="tool-block" aria-label="나중에 확인 모아보기">
-        <div class="sidebar-section-head sidebar-card-head">
-          <p class="sidebar-section-label">나중에 확인</p>
-          <span id="laterCheckCount" class="decision-count"></span>
-          <button type="button" id="laterCheckCollapseBtn" class="decision-collapse-btn" aria-expanded="true" aria-controls="laterCheckList" aria-label="나중에 확인 모아보기 접기">접기</button>
-        </div>
-        <div id="laterCheckList" class="later-list">
-          <p class="decision-empty">나중에 확인할 글이 아직 없어요.</p>
+        <div id="entryRecordList" class="decision-list">
+          <p class="decision-empty">아직 응모 기록이 없어요.</p>
         </div>
       </div>
 
       <div class="tool-block" aria-label="업데이트 내역">
         <div class="sidebar-section-head sidebar-card-head">
           <p class="sidebar-section-label">업데이트 내역</p>
-          <span id="patchNotesVersion" class="decision-count">최신 버전 2.17.3</span>
+          <span id="patchNotesVersion" class="decision-count">최신 버전 1.1.0</span>
         </div>
         <button type="button" id="patchNotesOpenBtn" class="patch-notes-open-btn" aria-haspopup="dialog">패치 노트 보기</button>
       </div>
@@ -2706,7 +2697,7 @@ button.task-chip:hover{border-color:var(--ink);color:var(--ink)}
           </div>
         </div>
 
-        <p class="app-version" id="appVersion">버전 2.17.3</p>
+        <p class="app-version" id="appVersion">버전 1.1.0</p>
       </div>
     </div>
   </div>
@@ -3012,7 +3003,7 @@ button.task-chip:hover{border-color:var(--ink);color:var(--ink)}
 // === [SECTION: VERSION-MONTH-NUMBER] ===
 // Supabase 실시간 채팅 설정 (anon 키는 읽기 전용 공개 키입니다. service_role 키는 코드에 넣지 않습니다.)
 // 버전 규칙: 큰 변화 첫 숫자, 기능 추가 가운데, 작은 고침 끝 숫자. 수정할 때마다 올림.
-const APP_VERSION = '1.0.1';
+const APP_VERSION = '1.1.0';
 
 // 목록 조회 페이지네이션: Supabase 기본 상한(1000행)에 닿으면 목록이 조용히
 // 잘리므로 range로 나눠 전부 가져온다. makeQuery는 페이지마다 새 쿼리를
@@ -4891,6 +4882,7 @@ function setupSidebarCardCollapse(btnId, bodyId, label){
 setupSidebarCardCollapse('kanbanCollapseBtn', 'kanbanBoard', '작업 상태 모아보기');
 setupSidebarCardCollapse('rulesCollapseBtn', 'rulesBody', '규칙 카드');
 setupSidebarCardCollapse('laterCheckCollapseBtn', 'laterCheckList', '나중에 확인 모아보기');
+setupSidebarCardCollapse('entryRecordsCollapseBtn', 'entryRecordList', '응모 기록 모아보기');
 
 // 승인 항목 목록 접기/펼치기 (기본 펼침, 모아보기 버튼은 그대로 둠)
 var decisionListCollapsed = false;
@@ -5205,6 +5197,212 @@ function renderLaterCheckList(){
         jumpToMessage(id);
       }
     }
+  });
+})();
+
+
+// 응모 기록 모아보기 (왼쪽 사이드바): 보조뮤즈·뮤즈의 응모 기록 글을 파싱해 작성자별로 보여준다.
+// 기록 형식: ①~⑳ 나열 / "응모 완료 N건:" 아래 번호 목록 / 섹션 아래 "- 제목" 불릿 / "제목 응모 완료." 한 줄.
+var ENTRY_RECORD_AUTHORS = [
+  {key: 'assistant', label: '보조뮤즈'},
+  {key: 'muse', label: '뮤즈'}
+];
+var ENTRY_RECORD_STATUS_LABELS = {done: '완료', uncertain: '확실하지 않음', failed: '못 함'};
+var ENTRY_RECORD_STATUS_PRIORITY = {done: 3, uncertain: 2, failed: 1};
+function entryRecordAuthorKey(author){
+  var s = String(author || '').trim();
+  if(s === '보조 뮤즈' || s === '보조뮤즈') return 'assistant';
+  if(s === 'Muse' || s === '뮤즈') return 'muse';
+  return null;
+}
+function cleanEntryRecordTitle(raw){
+  var t = String(raw || '').trim();
+  t = t.replace(/^\*\*(.+)\*\*$/, '$1').trim();
+  // "강북구 이벤트 (정확한 제목은 ...)"처럼 제목 미기록 메모는 떼고 보여준다
+  t = t.replace(/\s*\((?:정확한 제목[^)]*|제목[^)]*기록[^)]*)\)\s*$/, '');
+  // "부산관광공사: 폼이 참여할 수 없다고 ..."처럼 이유 설명이 붙으면 제목만 남긴다
+  var ci = t.search(/[:：]/);
+  if(ci > 0 && /못 했|못함|폼이|참여할 수 없|이유|때문/.test(t.slice(ci + 1))){
+    t = t.slice(0, ci);
+  }
+  t = t.replace(/^(?:이벤트명|제목)\s*[:：]\s*/, '');
+  t = t.replace(/[.!。]+$/, '').trim();
+  return t;
+}
+function isEntryRecordTitle(t){
+  if(!t || t.length < 2) return false;
+  if(/응모 완료했|응모 기록|기록 남|확인 표시|앞으로|중복|이미 참여한|떴어|해줘|할게|주세요/.test(t)) return false;
+  if(/^\d+\s*건$/.test(t)) return false;
+  return true;
+}
+function parseEntryRecordsFromMessage(m){
+  var items = [];
+  if(!m || !entryRecordAuthorKey(m.author)) return items;
+  if(m.reply_to && m.reply_to.kind === 'comment') return items;
+  var text = String(m.text || '');
+  if(text.indexOf('응모') === -1) return items;
+  var status = /응모 완료|응모했/.test(text) ? 'done' : null;
+  function add(rawTitle, st){
+    var title = cleanEntryRecordTitle(rawTitle);
+    if(!isEntryRecordTitle(title)) return;
+    items.push({title: title, status: st || 'done', msgId: m.id, msg: m});
+  }
+  text.split('\n').forEach(function(rawLine){
+    var line = String(rawLine || '').trim().replace(/^>\s*/, '');
+    if(!line) return;
+    // ①~⑳ 나열 (소개 문장과 같은 줄에 있어도 마커 뒤만 제목으로 본다)
+    if(/[①-⑳]/.test(line)){
+      line.split(/[①-⑳]/).slice(1).forEach(function(seg){ add(seg, status || 'done'); });
+      return;
+    }
+    // 섹션 제목으로 상태 판정
+    if(/확실하지 않|완료 문구가 안|제출했지만/.test(line) && (/[:：]\s*$/.test(line) || /건/.test(line))){
+      status = 'uncertain';
+      return;
+    }
+    if(/응모 못 한|응모 못함|응모 실패|못 한\s*\d+\s*건/.test(line) && (/[:：]\s*$/.test(line) || /건/.test(line))){
+      status = 'failed';
+      return;
+    }
+    if(/응모 완료/.test(line) && (/[:：]\s*$/.test(line) || /응모 완료\s*\d+\s*건/.test(line))){
+      status = 'done';
+      return;
+    }
+    var inline = line.match(/^응모 완료\s*[:：]\s*(.+)$/);
+    if(inline){ add(inline[1], 'done'); return; }
+    var numbered = line.match(/^\d{1,3}\s*[.)]\s*(.+)$/);
+    if(numbered){
+      if(status) add(numbered[1], status);
+      return;
+    }
+    var bullet = line.match(/^[-•·*]\s*(.+)$/);
+    if(bullet){
+      if(status) add(bullet[1], status);
+      return;
+    }
+    // "용산구청 유튜브 만족도 조사 응모 완료." 같은 한 줄 기록
+    var single = line.match(/^(.{2,}?)\s+응모 완료[.!]?$/);
+    if(single && !/^(나|내가|저|우리)\b/.test(single[1]) && single[1].indexOf('했어') === -1){
+      add(single[1], 'done');
+    }
+  });
+  return items;
+}
+function collectEntryRecords(messages){
+  var grouped = {assistant: [], muse: []};
+  var seen = {assistant: {}, muse: {}};
+  var order = 0;
+  (messages || []).slice().sort(function(a, b){ return (a.id || 0) - (b.id || 0); }).forEach(function(m){
+    var key = entryRecordAuthorKey(m && m.author);
+    if(!key) return;
+    parseEntryRecordsFromMessage(m).forEach(function(item){
+      var norm = item.title.replace(/[\s·・\-_()（）\[\]]/g, '').toLowerCase();
+      var prev = seen[key][norm];
+      if(prev){
+        // 같은 이벤트가 다시 나오면 더 확실한 상태(완료 > 확실하지 않음 > 못 함)로 맞춘다
+        if(ENTRY_RECORD_STATUS_PRIORITY[item.status] > ENTRY_RECORD_STATUS_PRIORITY[prev.status]){
+          prev.status = item.status;
+          prev.msgId = item.msgId;
+          prev.msg = item.msg;
+        }
+        return;
+      }
+      item.order = order++;
+      seen[key][norm] = item;
+      grouped[key].push(item);
+    });
+  });
+  ENTRY_RECORD_AUTHORS.forEach(function(a){
+    grouped[a.key].sort(function(x, y){
+      var d = ENTRY_RECORD_STATUS_PRIORITY[y.status] - ENTRY_RECORD_STATUS_PRIORITY[x.status];
+      return d !== 0 ? d : x.order - y.order;
+    });
+  });
+  grouped.total = grouped.assistant.length + grouped.muse.length;
+  return grouped;
+}
+var entryRecordsEnsureMonth = null;
+function renderEntryRecordList(messages){
+  var box = document.getElementById('entryRecordList');
+  if(!box) return;
+  // 옛 응모 기록이 최근 글 범위 밖에 있으면 전체를 한 번만 마저 불러온다
+  // (불러오기 완료 시 renderMonthData가 다시 그리므로 여기서 또 그리지 않는다)
+  if(typeof olderState !== 'undefined' && olderState && !olderState.dataComplete &&
+     typeof ensureAllMessagesLoaded === 'function' && entryRecordsEnsureMonth !== olderState.month){
+    entryRecordsEnsureMonth = olderState.month;
+    ensureAllMessagesLoaded();
+  }
+  var grouped = collectEntryRecords(messages);
+  var countEl = document.getElementById('entryRecordCount');
+  if(countEl){
+    countEl.textContent = grouped.total
+      ? '전체 ' + grouped.total + '건 · 보조뮤즈 ' + grouped.assistant.length + '건 · 뮤즈 ' + grouped.muse.length + '건'
+      : '';
+  }
+  box.innerHTML = '';
+  if(!grouped.total){
+    var empty = document.createElement('p');
+    empty.className = 'decision-empty';
+    empty.textContent = '아직 응모 기록이 없어요. 응모가 끝나면 이 방에 남겨 주세요.';
+    box.appendChild(empty);
+    return;
+  }
+  ENTRY_RECORD_AUTHORS.forEach(function(author){
+    var list = grouped[author.key];
+    var head = document.createElement('div');
+    head.className = 'entry-author-head';
+    var name = document.createElement('span');
+    name.className = 'entry-author-name';
+    name.textContent = author.label;
+    var counts = document.createElement('span');
+    counts.className = 'entry-author-count';
+    var parts = [list.length + '건'];
+    ['uncertain', 'failed'].forEach(function(st){
+      var n = list.filter(function(it){ return it.status === st; }).length;
+      if(n) parts.push(ENTRY_RECORD_STATUS_LABELS[st] + ' ' + n);
+    });
+    counts.textContent = parts.join(' · ');
+    head.appendChild(name);
+    head.appendChild(counts);
+    box.appendChild(head);
+    if(!list.length){
+      var none = document.createElement('p');
+      none.className = 'decision-empty';
+      none.textContent = '아직 기록이 없어요.';
+      box.appendChild(none);
+      return;
+    }
+    list.forEach(function(item){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'decision-item entry-record-item';
+      btn.dataset.entryJumpId = item.msgId;
+      btn.title = item.title + ' (원글로 이동)';
+      var badge = document.createElement('span');
+      badge.className = 'decision-badge';
+      badge.textContent = ENTRY_RECORD_STATUS_LABELS[item.status] || '완료';
+      var preview = document.createElement('span');
+      preview.className = 'decision-item-text';
+      preview.textContent = item.title;
+      var idEl = document.createElement('span');
+      idEl.className = 'decision-item-id';
+      idEl.textContent = (typeof displayMsgRef === 'function' && item.msg)
+        ? displayMsgRef(item.msg) : '#' + item.msgId;
+      btn.appendChild(badge);
+      btn.appendChild(preview);
+      btn.appendChild(idEl);
+      box.appendChild(btn);
+    });
+  });
+}
+(function(){
+  var box = document.getElementById('entryRecordList');
+  if(!box) return;
+  box.addEventListener('click', function(e){
+    var item = e.target.closest ? e.target.closest('[data-entry-jump-id]') : null;
+    if(!item) return;
+    if(typeof closeMobileDrawer === 'function') closeMobileDrawer();
+    if(typeof jumpToMessage === 'function') jumpToMessage(Number(item.dataset.entryJumpId));
   });
 })();
 
@@ -6916,8 +7114,7 @@ var renderMonthData = function(data, opts){
     renderKanbanBoard();
     renderRulesPendingCount(data.rules);
     renderWorkroomRules(data.rules);
-    renderDecisionList(data.messages);
-    renderLaterCheckList();
+    renderEntryRecordList(data.messages);
 
     setupScrollButtons();
     updateToBottomBtn();
@@ -9391,22 +9588,28 @@ document.getElementById('mentionsBtn').addEventListener('click', function(){ tog
 document.getElementById('approvalPendingBtn').addEventListener('click', function(){ toggleViewFilter('approvalPending'); });
 document.getElementById('rulePendingBtn').addEventListener('click', function(){ toggleViewFilter('rulePending'); closeMobileDrawer(); });
 document.getElementById('headerMentionsBtn').addEventListener('click', function(){ toggleViewFilter('mentions'); });
-document.getElementById('decisionFilterOffBtn').addEventListener('click', function(){
-  if(viewFilter !== 'decisions') return;
-  toggleViewFilter('decisions');
-  closeMobileDrawer();
-});
-document.getElementById('decisionFilterOnBtn').addEventListener('click', function(){
-  if(viewFilter === 'decisions') return;
-  toggleViewFilter('decisions');
-  closeMobileDrawer();
-});
-document.getElementById('decisionList').addEventListener('click', function(e){
-  var item = e.target.closest ? e.target.closest('[data-decision-jump-id]') : null;
-  if(!item) return;
-  closeMobileDrawer();
-  jumpToMessage(Number(item.dataset.decisionJumpId));
-});
+// 승인 항목 사이드바 블록은 응모 톡방에서 제거됨 (요소가 있을 때만 연결)
+(function(){
+  var offBtn = document.getElementById('decisionFilterOffBtn');
+  var onBtn = document.getElementById('decisionFilterOnBtn');
+  var listBox = document.getElementById('decisionList');
+  if(offBtn) offBtn.addEventListener('click', function(){
+    if(viewFilter !== 'decisions') return;
+    toggleViewFilter('decisions');
+    closeMobileDrawer();
+  });
+  if(onBtn) onBtn.addEventListener('click', function(){
+    if(viewFilter === 'decisions') return;
+    toggleViewFilter('decisions');
+    closeMobileDrawer();
+  });
+  if(listBox) listBox.addEventListener('click', function(e){
+    var item = e.target.closest ? e.target.closest('[data-decision-jump-id]') : null;
+    if(!item) return;
+    closeMobileDrawer();
+    jumpToMessage(Number(item.dataset.decisionJumpId));
+  });
+})();
 document.getElementById('replyFilterClear').addEventListener('click', function(){
   var prev = replyFilterId;
   replyFilterId = null;
@@ -11177,6 +11380,11 @@ subscribeRealtime();
 // 패치 노트 데이터와 표시. 새 버전을 낼 때 이 파일 맨 위에 항목을 추가한다.
 // 내용은 이해하기 쉽게, 뭐가 바뀌었는지만 딱딱 적는다. (새 기능/개선/수정)
 var PATCH_NOTES = [
+  { version: '1.1.0', date: '2026-12-14', minor: true, sections: {
+    '새 기능': [
+      '왼쪽 칸의 승인 항목·나중에 확인을 없애고, 보조뮤즈와 뮤즈가 각각 응모한 이벤트를 모아 보여주는 응모 기록 모아보기 추가'
+    ]
+  } },
   { version: '2.17.3', date: '2026-12-14', sections: {
     '수정': [
       '아래 화살표를 눌러도 일정 양만 내려가던 문제 수정 (한 번에 맨 아래로 이동)'
@@ -11370,6 +11578,8 @@ function patchNoteVersionClass(note, idx){
   // 바로 이전(더 오래된) 버전과 비교해 어느 자리까지 바뀌었는지 판단한다.
   // 끝자리만 바뀐 버전은 기본(흰색), 중간 숫자가 바뀌면 연한 하늘색,
   // 앞자리 숫자가 바뀌면 연한 보라색. 가장 오래된 버전은 기본.
+  if(note.minor) return ' patch-note-minor';
+  if(note.major) return ' patch-note-major';
   var prev = PATCH_NOTES[idx + 1];
   if(!prev) return '';
   var cur = String(note.version || '').split('.').map(function(n){ return parseInt(n, 10) || 0; });
