@@ -3004,7 +3004,7 @@ button.task-chip:hover{border-color:var(--ink);color:var(--ink)}
           </svg>
           <span>복사</span>
         </button>
-        <button type="button" class="msg-menu-action" data-act="laterCheck" id="msgMenuLaterCheck" aria-pressed="false">
+        <button type="button" class="msg-menu-action" data-act="edit" id="msgMenuEdit" style="display:none"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.5l3 3L8 15H5v-3z"></path></svg><span>내 글 수정</span></button><button type="button" class="msg-menu-action" data-act="laterCheck" id="msgMenuLaterCheck" aria-pressed="false">
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M5 3.5h10v13l-5-3.2-5 3.2z"></path>
           </svg>
@@ -7246,7 +7246,7 @@ var renderMonthData = function(data, opts){
         authPill.textContent = '인증 요청 대기';
         d.insertBefore(authPill, d.querySelector('.text'));
       }
-      if(isRulePending(m)){
+      if(m.auth_status === 'done'){ var authDonePill = document.createElement('div'); authDonePill.className = 'proposal-pill auth-done-pill'; authDonePill.textContent = '인증 완료'; d.insertBefore(authDonePill, d.firstChild); } if(m.edited_at || editHistoryList(m).length){ var editedPill = document.createElement('button'); editedPill.type = 'button'; editedPill.className = 'proposal-pill edited-pill'; editedPill.textContent = '수정됨 · 눌러서 이전 내용 보기'; editedPill.style.cursor = 'pointer'; editedPill.addEventListener('click', function(ev){ ev.stopPropagation(); showEditHistory(m); }); d.insertBefore(editedPill, d.firstChild); } if(isRulePending(m)){
         var rulePill = document.createElement('div');
         rulePill.className = 'proposal-pill rule-pending-pill';
         rulePill.textContent = '규칙 승인 대기';
@@ -10143,7 +10143,7 @@ function openMsgMenu(id){
   if(!m) return;
   menuMsgId = id;
   document.getElementById('msgMenuIdLabel').textContent = '글 번호 ' + displayMsgRef(m);
-  document.getElementById('msgMenuPinLabel').textContent = m.pinned ? '공지 해제' : '공지로 지정';
+  document.getElementById('msgMenuPinLabel').textContent = m.pinned ? '공지 해제' : '공지로 지정'; var editBtn = document.getElementById('msgMenuEdit'); if(editBtn) editBtn.style.display = isOwnMessage(m) ? '' : 'none';
   var authBtn = document.getElementById('msgMenuAuthPending');
   var authLabel = document.getElementById('msgMenuAuthPendingLabel');
   var allMsgs = (currentData && currentData.messages) || [];
