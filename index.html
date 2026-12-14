@@ -212,6 +212,9 @@ button.decision-work-toggle:hover{border-color:#14508c}
 .performance-btn:hover{color:var(--ink)}
 .performance-btn:disabled{opacity:.45;cursor:default}
 .performance-note{margin:7px 0 0;font-size:11.5px;line-height:1.45;color:var(--ink-muted)}
+.performance-total{margin-top:9px;padding-top:8px;border-top:1px solid var(--border);font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.5}
+.presence-block .presence-line{margin:0;padding:0;border-top:0}
+.ssalsungi-title{font-size:16px;font-weight:800;color:var(--ink);margin-bottom:6px}
 /* 쌀숭이 (사이드바) */
 .ssalsungi-list{display:flex;flex-direction:column;gap:6px}
 .ssalsungi-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--ink)}
@@ -220,7 +223,7 @@ button.decision-work-toggle:hover{border-color:#14508c}
 .ssalsungi-input{width:82px;padding:3px 7px;border:1px solid var(--border);border-radius:999px;background:#f1efe9;color:var(--ink);font-size:12.5px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
 .ssalsungi-save{padding:3px 8px;border:1px solid var(--border);border-radius:999px;background:var(--paper);color:var(--ink-sub);font-size:11.5px;font-weight:700;cursor:pointer}
 .ssalsungi-save:disabled{opacity:.45;cursor:default}
-.ssalsungi-total{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-size:13px;font-weight:800;color:var(--ink)}
+.ssalsungi-total{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 9px;padding:0 0 8px;border-bottom:1px solid var(--border);font-size:14px;font-weight:800;color:var(--ink)}
 .ssalsungi-note{margin:7px 0 0;font-size:11.5px;line-height:1.45;color:var(--ink-muted)}
 /* 나중에 확인 (말풍선 표시 + 사이드바 모아보기) */
 .later-check-row{display:flex;margin:3px 2px 0}
@@ -2348,12 +2351,12 @@ button.task-chip:hover{border-color:var(--ink);color:var(--ink)}
         <h2 class="sidebar-title">응모 현황</h2>
         <p class="sidebar-sub">응모 기록 · 규칙</p>
       </div>
-      <p class="sidebar-version" id="sidebarVersion">버전 1.4.0</p>
+      <p class="sidebar-version" id="sidebarVersion">버전 1.5.0</p>
       <button id="drawerCloseBtn" type="button" class="drawer-close-btn" aria-label="사이드바 닫기">✕</button>
     </div>
 
     <div id="sidebarScroll" class="sidebar-scroll">
-      <div class="tool-block">
+      <div class="tool-block presence-block">
         <div id="presenceLine" class="presence-line" aria-live="polite">
           <span class="presence-label">접속 중</span>
           <span id="presenceList">확인 중…</span>
@@ -2361,15 +2364,16 @@ button.task-chip:hover{border-color:var(--ink);color:var(--ink)}
       </div>
 
       <div class="tool-block" aria-label="쌀숭이의 채굴 현황">
-        <p class="sidebar-section-label">쌀숭이의 채굴 현황</p>
-        <div id="ssalsungiList" class="ssalsungi-list"></div>
+        <p class="sidebar-section-label ssalsungi-title">쌀숭이의 채굴 현황</p>
         <div class="ssalsungi-total"><span>합계</span><span id="ssalsungiTotal">0원</span></div>
+        <div id="ssalsungiList" class="ssalsungi-list"></div>
         <p class="ssalsungi-note">당첨돼서 얻은 금액을 항목별로 적고 저장하면 모든 기기에서 같은 금액을 봐요.</p>
       </div>
 
       <div class="tool-block" aria-label="성과 기록">
         <p class="sidebar-section-label">성과 기록</p>
         <div id="performanceList" class="performance-list"></div>
+        <div id="performanceTotal" class="performance-total"></div>
         <p class="performance-note">신청 건수는 응모 기록으로 자동 계산되고, 플러스·마이너스 버튼으로 바로 고칠 수 있어요.</p>
       </div>
 
@@ -2383,13 +2387,26 @@ button.task-chip:hover{border-color:var(--ink);color:var(--ink)}
         </div>
       </div>
 
+      <div class="tool-block" aria-label="응모 기록 모아보기">
+        <div class="decision-head">
+          <div class="decision-head-row">
+            <p class="sidebar-section-label">응모 기록 모아보기</p>
+            <button type="button" id="entryRecordsCollapseBtn" class="decision-collapse-btn" aria-expanded="false" aria-controls="entryRecordList" aria-label="응모 기록 모아보기 펼치기">펼치기</button>
+          </div>
+          <p id="entryRecordCount" class="decision-count"></p>
+        </div>
+        <div id="entryRecordList" class="decision-list" hidden>
+          <p class="decision-empty">아직 응모 기록이 없어요.</p>
+        </div>
+      </div>
+
       <div class="tool-block rules-block" aria-labelledby="rulesTitle">
         <div class="sidebar-section-head rules-head">
           <p id="rulesTitle" class="sidebar-section-label">규칙</p>
           <span id="rulesPendingCount" class="rules-pending-count">규칙 승인 대기 0개</span>
-          <button type="button" id="rulesCollapseBtn" class="decision-collapse-btn" aria-expanded="true" aria-controls="rulesBody" aria-label="규칙 카드 접기">접기</button>
+          <button type="button" id="rulesCollapseBtn" class="decision-collapse-btn" aria-expanded="false" aria-controls="rulesBody" aria-label="규칙 카드 펼치기">펼치기</button>
         </div>
-        <div id="rulesBody">
+        <div id="rulesBody" hidden>
         <ul id="coreRulesList" class="rules-core-list"></ul>
         <button type="button" id="rulesToggleBtn" class="rules-toggle-btn" aria-expanded="false" aria-controls="allRulesList">
           <span id="rulesToggleLabel">전체 규칙 보기</span>
@@ -2399,23 +2416,10 @@ button.task-chip:hover{border-color:var(--ink);color:var(--ink)}
         </div>
       </div>
 
-      <div class="tool-block" aria-label="응모 기록 모아보기">
-        <div class="decision-head">
-          <div class="decision-head-row">
-            <p class="sidebar-section-label">응모 기록 모아보기</p>
-            <button type="button" id="entryRecordsCollapseBtn" class="decision-collapse-btn" aria-expanded="true" aria-controls="entryRecordList" aria-label="응모 기록 모아보기 접기">접기</button>
-          </div>
-          <p id="entryRecordCount" class="decision-count"></p>
-        </div>
-        <div id="entryRecordList" class="decision-list">
-          <p class="decision-empty">아직 응모 기록이 없어요.</p>
-        </div>
-      </div>
-
       <div class="tool-block" aria-label="업데이트 내역">
         <div class="sidebar-section-head sidebar-card-head">
           <p class="sidebar-section-label">업데이트 내역</p>
-          <span id="patchNotesVersion" class="decision-count">최신 버전 1.4.0</span>
+          <span id="patchNotesVersion" class="decision-count">최신 버전 1.5.0</span>
         </div>
         <button type="button" id="patchNotesOpenBtn" class="patch-notes-open-btn" aria-haspopup="dialog">패치 노트 보기</button>
       </div>
@@ -2764,7 +2768,7 @@ button.task-chip:hover{border-color:var(--ink);color:var(--ink)}
           </div>
         </div>
 
-        <p class="app-version" id="appVersion">버전 1.4.0</p>
+        <p class="app-version" id="appVersion">버전 1.5.0</p>
       </div>
     </div>
   </div>
@@ -3078,7 +3082,7 @@ button.task-chip:hover{border-color:var(--ink);color:var(--ink)}
 // === [SECTION: VERSION-MONTH-NUMBER] ===
 // Supabase 실시간 채팅 설정 (anon 키는 읽기 전용 공개 키입니다. service_role 키는 코드에 넣지 않습니다.)
 // 버전 규칙: 큰 변화 첫 숫자, 기능 추가 가운데, 작은 고침 끝 숫자. 수정할 때마다 올림.
-const APP_VERSION = '1.4.0';
+const APP_VERSION = '1.5.0';
 
 // 목록 조회 페이지네이션: Supabase 기본 상한(1000행)에 닿으면 목록이 조용히
 // 잘리므로 range로 나눠 전부 가져온다. makeQuery는 페이지마다 새 쿼리를
@@ -4981,12 +4985,16 @@ if(rulesToggleBtn){
 }
 renderWorkroomRules();
 
-// 작업 상태 모아보기·규칙 카드 접기/펼치기 (기본 펼침)
-function setupSidebarCardCollapse(btnId, bodyId, label){
+// 작업 상태 모아보기·규칙 카드 접기/펼치기 (규칙·응모 기록은 항상 접힌 상태로 시작)
+function setupSidebarCardCollapse(btnId, bodyId, label, startCollapsed){
   var btn = document.getElementById(btnId);
   var body = document.getElementById(bodyId);
   if(!btn || !body) return;
-  var collapsed = false;
+  var collapsed = !!startCollapsed;
+  body.hidden = collapsed;
+  btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+  btn.setAttribute('aria-label', label + (collapsed ? ' 펼치기' : ' 접기'));
+  btn.textContent = collapsed ? '펼치기' : '접기';
   btn.addEventListener('click', function(){
     collapsed = !collapsed;
     body.hidden = collapsed;
@@ -4996,9 +5004,9 @@ function setupSidebarCardCollapse(btnId, bodyId, label){
   });
 }
 setupSidebarCardCollapse('kanbanCollapseBtn', 'kanbanBoard', '작업 상태 모아보기');
-setupSidebarCardCollapse('rulesCollapseBtn', 'rulesBody', '규칙 카드');
+setupSidebarCardCollapse('rulesCollapseBtn', 'rulesBody', '규칙 카드', true);
 setupSidebarCardCollapse('laterCheckCollapseBtn', 'laterCheckList', '나중에 확인 모아보기');
-setupSidebarCardCollapse('entryRecordsCollapseBtn', 'entryRecordList', '응모 기록 모아보기');
+setupSidebarCardCollapse('entryRecordsCollapseBtn', 'entryRecordList', '응모 기록 모아보기', true);
 
 // 승인 항목 목록 접기/펼치기 (기본 펼침, 모아보기 버튼은 그대로 둠)
 var decisionListCollapsed = false;
@@ -5497,6 +5505,8 @@ function renderPerformanceList(messages, grouped){
   var box = document.getElementById('performanceList');
   if(!box) return;
   var adj = performanceAdjustments(messages);
+  var totalApplied = 0;
+  var totalSuccess = 0;
   box.innerHTML = '';
   ENTRY_RECORD_AUTHORS.forEach(function(author){
     var base = (grouped[author.key] || []).filter(function(it){ return it.status === 'done'; }).length;
@@ -5504,6 +5514,8 @@ function renderPerformanceList(messages, grouped){
       applied: Math.max(0, base + adj[author.key].applied),
       success: Math.max(0, adj[author.key].success)
     };
+    totalApplied += values.applied;
+    totalSuccess += values.success;
     var row = document.createElement('div');
     row.className = 'performance-row';
     var name = document.createElement('span');
@@ -5546,6 +5558,8 @@ function renderPerformanceList(messages, grouped){
     });
     box.appendChild(row);
   });
+  var totalEl = document.getElementById('performanceTotal');
+  if(totalEl) totalEl.textContent = '총 성과 기록 : 신청 건수: ' + totalApplied + '개 / 성공 건수: ' + totalSuccess + '개';
 }
 (function(){
   var box = document.getElementById('performanceList');
@@ -5655,6 +5669,15 @@ function renderSsalsungiList(messages){
 (function(){
   var box = document.getElementById('ssalsungiList');
   if(!box) return;
+  box.addEventListener('input', function(e){
+    if(!e.target || !e.target.dataset || !e.target.dataset.ssalsungiInput) return;
+    var total = 0;
+    box.querySelectorAll('[data-ssalsungi-input]').forEach(function(inp){
+      total += Math.max(0, Math.floor(Number(inp.value) || 0));
+    });
+    var totalEl = document.getElementById('ssalsungiTotal');
+    if(totalEl) totalEl.textContent = total.toLocaleString('ko-KR') + '원';
+  });
   box.addEventListener('click', function(e){
     var btn = e.target.closest ? e.target.closest('[data-ssalsungi-save]') : null;
     if(!btn || btn.disabled) return;
@@ -11846,6 +11869,16 @@ subscribeRealtime();
 // 패치 노트 데이터와 표시. 새 버전을 낼 때 이 파일 맨 위에 항목을 추가한다.
 // 내용은 이해하기 쉽게, 뭐가 바뀌었는지만 딱딱 적는다. (새 기능/개선/수정)
 var PATCH_NOTES = [
+  { version: '1.5.0', date: '2026-12-14', minor: true, sections: {
+    '새 기능': [
+      '성과 기록 아래에 총 성과 기록 추가 (전체 신청 건수와 성공 건수 합계 자동 표시)'
+    ],
+    '개선': [
+      '규칙 카드와 응모 기록 모아보기 카드 위치 교체, 두 카드 모두 접힌 상태로 시작',
+      '쌀숭이의 채굴 현황 제목을 크게 하고 합계를 제목 바로 아래로 이동, 금액 입력 시 합계 바로 반영',
+      '접속 중 표시 위쪽 빈 여백 제거'
+    ]
+  } },
   { version: '1.4.0', date: '2026-12-14', minor: true, sections: {
     '새 기능': [
       '쌀숭이의 채굴 현황 칸 추가 (접속 중과 성과 기록 사이, 항목별 당첨 금액과 합계 표시)'
