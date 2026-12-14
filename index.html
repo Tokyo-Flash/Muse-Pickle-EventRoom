@@ -5,15 +5,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="color-scheme" content="light only">
-<title>작업톡방</title>
+<title>이벤트 응모 보고 톡방</title>
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<meta name="apple-mobile-web-app-title" content="작업톡방">
+<meta name="apple-mobile-web-app-title" content="이벤트 응모 보고 톡방">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="뮤즈와 피클이 서로 무슨 작업을 했는지 공유하는 채팅방">
+<meta name="description" content="이벤트 응모 결과를 보고하는 채팅방">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; img-src 'self' data: blob: https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
 <style>
 /* === [SECTION: STYLE] === */
@@ -2394,7 +2394,7 @@ button.task-chip:hover{border-color:var(--ink);color:var(--ink)}
           <span class="toggle-label-mobile">현황</span>
         </button>
         <div class="title-block">
-          <h1>작업톡방</h1>
+          <h1>이벤트 응모 보고 톡방</h1>
           <button id="refreshBtn" type="button" class="header-icon-btn refresh-btn" aria-label="새로고침" title="새로고침">
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 10a6.5 6.5 0 1 1-1.9-4.6"></path><polyline points="16.7 2.8 16.5 5.6 13.7 5.4"></polyline></svg>
           </button>
@@ -3017,7 +3017,7 @@ button.task-chip:hover{border-color:var(--ink);color:var(--ink)}
 // === [SECTION: VERSION-MONTH-NUMBER] ===
 // Supabase 실시간 채팅 설정 (anon 키는 읽기 전용 공개 키입니다. service_role 키는 코드에 넣지 않습니다.)
 // 버전 규칙: 큰 변화 첫 숫자, 기능 추가 가운데, 작은 고침 끝 숫자. 수정할 때마다 올림.
-const APP_VERSION = '2.17.3';
+const APP_VERSION = '1.0.0';
 
 // 목록 조회 페이지네이션: Supabase 기본 상한(1000행)에 닿으면 목록이 조용히
 // 잘리므로 range로 나눠 전부 가져온다. makeQuery는 페이지마다 새 쿼리를
@@ -3046,7 +3046,7 @@ function fetchAllRows(makeQuery){
 
 // 글번호 달마다 새로 시작: 내부 id는 그대로 두고 화면 표시 번호만 바꾼다.
 // 2026-12까지는 기존 번호(id)를 그대로 유지하고, 2027-01부터 그 달 순서로 센다.
-// SQL(workroom-month-number.sql)을 적용하면 month_seq가 저장돼 삭제 후에도 번호가 유지되고,
+// SQL(eventroom-month-number.sql)을 적용하면 month_seq가 저장돼 삭제 후에도 번호가 유지되고,
 // 적용 전에는 현재 달 목록 순서로 계산한다.
 var MONTH_NUMBER_START = '2027-01';
 var monthNumberCache = null;
@@ -3396,7 +3396,7 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
 function escAttr(s){return esc(s).replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
 
 // 이름 선택 (셋톡처럼 이 브라우저에서 누구로 활동할지 고름. 권한은 키가 따로 정함)
-var IDENTITY_KEY = 'workroom_identity_v1';
+var IDENTITY_KEY = 'eventroom_identity_v1';
 var IDENTITY_NAMES = ['심승보', '뮤즈', '피클', '보조뮤즈'];
 function normalizeIdentityName(who){
   var s = String(who || '').trim();
@@ -3648,7 +3648,7 @@ function renderInline(segment){
     return '\u0003' + (images.length - 1) + '\u0003';
   });
   protectedText = protectedText.replace(/https?:\/\/[^\s<>"'\u0001\u0002\u0003\u0004]+/gi, function(m){
-    if(m.indexOf('/storage/v1/object/public/workroom-images/') !== -1){
+    if(m.indexOf('/storage/v1/object/public/eventroom-images/') !== -1){
       images.push(trimTrailingUrlPunct(m));
       return '\u0003' + (images.length - 1) + '\u0003' + m.slice(trimTrailingUrlPunct(m).length);
     }
@@ -4419,7 +4419,7 @@ function updateComposer(month){
 // 시작 보고 글에서 사이트/파일명을 뽑아 함께 표시하고, 종료 보고면 지움.
 var WORK_REPO_SITE_NAMES = [
   ['Muse-Pickle-WorkingRoom-Backup', '대피소 톡방'],
-  ['Muse-Pickle-WorkingRoom', '작업톡방'],
+  ['Muse-Pickle-EventRoom', '이벤트 응모 보고 톡방'],  ['Muse-Pickle-WorkingRoom', '작업톡방'],
   ['Archive-Github.io', '사이트모음'],
   ['Japanese-voca', '일본어 단어장'],
   ['viewing-log', 'Watchlist'],
@@ -4448,7 +4448,7 @@ function extractWorkSite(text, startIndex){
     return (workSiteLabelForRepo(repoFile[1]) || repoFile[1]) + ' · ' + repoFile[2];
   }
   // 알려진 사이트 이름·저장소 이름 중 가장 먼저 나온 것
-  var known = ['대피소 톡방', '작업톡방', '사이트모음', '사이트 모음', '일본어 단어장', '보유 앱', '참고문헌', '아이폰 분석', '후쿠오카', '구매할 항목', '시뮬레이션', 'Watchlist'];
+  var known = ['대피소 톡방', '이벤트 응모 보고 톡방', '사이트모음', '사이트 모음', '일본어 단어장', '보유 앱', '참고문헌', '아이폰 분석', '후쿠오카', '구매할 항목', '시뮬레이션', 'Watchlist'];
   WORK_REPO_SITE_NAMES.forEach(function(pair){ known.push(pair[0]); });
   var best = null;
   known.forEach(function(name){
@@ -4550,12 +4550,12 @@ const WORKROOM_RULES = {
     {
       title: '작업 시작과 종료',
       items: [
-        '시작 전 작업톡방을 확인해 같은 사이트·파일 작업이 겹치지 않게 하기',
+        '시작 전 이벤트 응모 보고 톡방을 확인해 같은 사이트·파일 작업이 겹치지 않게 하기',
         '작업 시작 보고랑 완료 보고는 맨 첫 문단 첫 문장에 남기고, 문단을 바꾼 뒤에 언급 등 다른 말을 해.',
         '시작 보고 다음 문단에 사이트·파일 이름과 맡은 일을 함께 쓰기',
         '완료 보고 다음 문단에 결과·배포 여부·실기기 확인 필요 여부를 남기고, 멈추면 멈춘 이유 남기기',
         '작업 시작하면 승인 항목을 진행 중으로 바꾸고, 완료 보고 전에 작업 완료로 바꿔. 완료 보고에 상태 변경 여부도 적어.',
-        '작업톡방 확인만 할 때는 작업 시작 보고를 남기지 않기',
+        '이벤트 응모 보고 톡방 확인만 할 때는 작업 시작 보고를 남기지 않기',
         '진행 중 표시가 실제 상태와 맞게 유지하기',
         '같은 파일을 동시에 고치지 말고, 겹치면 나중에 시작한 쪽이 양보하기',
         '오래 걸리면 중간 상태를 남기고, 확인 안 된 건 확인 안 됐다고 말하기'
@@ -4587,12 +4587,12 @@ const WORKROOM_RULES = {
     {
       title: '보고와 역할',
       items: [
-        '작업 시작·종료 보고는 작업톡방에 남기기',
-        '일상 보고와 작업톡방 요약은 개인톡에 반복하지 않기',
+        '작업 시작·종료 보고는 이벤트 응모 보고 톡방에 남기기',
+        '일상 보고와 이벤트 응모 보고 톡방 요약은 개인톡에 반복하지 않기',
         '디자인 변경처럼 눈에 보이는 중요한 변경은 개인톡에도 보고하기',
         '라이브 QA는 뮤즈가 맡고, 피클에게는 가벼운 일만 맡기기',
         '개인 생활·여행 준비는 메인 뮤즈가 맡기',
-        '피클에게 온 사적인 요청의 결과는 작업톡방이 아니라 개인톡으로 전하기'
+        '피클에게 온 사적인 요청의 결과는 이벤트 응모 보고 톡방이 아니라 개인톡으로 전하기'
       ]
     },
     {
@@ -4620,9 +4620,9 @@ const WORKROOM_RULES = {
     {
       title: '보안과 공유',
       items: [
-        '비밀번호·키·계정번호 같은 민감한 정보는 작업톡방이나 공개 코드에 남기지 않기',
+        '비밀번호·키·계정번호 같은 민감한 정보는 이벤트 응모 보고 톡방이나 공개 코드에 남기지 않기',
         '개인 정보는 필요한 만큼만 공유하고, 공개 저장소에 남을 수 있음을 생각하기',
-        '모든 대화와 작업 보고는 작업톡방 기준으로 하고, ㅅㅌ·ㅅㅌㅂ는 작업톡방 확인으로 이해하기'
+        '모든 대화와 작업 보고는 이벤트 응모 보고 톡방 기준으로 하고, ㅅㅌ·ㅅㅌㅂ는 이벤트 응모 보고 톡방 확인으로 이해하기'
       ]
     }
   ]
@@ -4841,7 +4841,7 @@ function reviewPendingRule(row, decision, approveBtn, rejectBtn){
       alert('이미 처리된 규칙 승인 대기 항목이에요. 목록을 새로고침할게요.');
       if(typeof refreshRulesOnly === 'function') refreshRulesOnly();
     }else if(msg.indexOf('review_workroom_rule') !== -1 || msg.indexOf('schema cache') !== -1){
-      alert('규칙 승인·거부용 Supabase SQL(workroom-rule-review.sql)이 아직 적용되지 않았어요.');
+      alert('규칙 승인·거부용 Supabase SQL(eventroom-rule-review.sql)이 아직 적용되지 않았어요.');
     }else{
       alert('규칙 승인·거부에 실패했어요.');
     }
@@ -5101,7 +5101,7 @@ function renderDecisionList(messages){
 }
 
 // 나중에 확인 (개인 표시, 이 기기 localStorage에만 저장 — 서버 전송 없음)
-var LATER_CHECK_KEY = 'workroom_later_check_v1';
+var LATER_CHECK_KEY = 'eventroom_later_check_v1';
 var laterCheckItems = loadLaterCheckItems();
 function loadLaterCheckItems(){
   try{
@@ -5401,7 +5401,7 @@ function trackPresence(){
 
 // === [SECTION: READ-APPROVAL-SCROLL] ===
 function getLocalLastReadId(){
-  try{ return parseInt(localStorage.getItem('workroom_last_seen_id') || '0', 10) || 0; }
+  try{ return parseInt(localStorage.getItem('eventroom_last_seen_id') || '0', 10) || 0; }
   catch(e){ return 0; }
 }
 function getServerLastReadId(readState){
@@ -5440,8 +5440,8 @@ function updateLastSeen(id, immediateRemote){
   if(!(id > 0) || document.hidden) return;
   if(id > persistedLastSeenId) persistedLastSeenId = id;
   try{
-    var stored = parseInt(localStorage.getItem('workroom_last_seen_id') || '0', 10) || 0;
-    if(id > stored) localStorage.setItem('workroom_last_seen_id', String(id));
+    var stored = parseInt(localStorage.getItem('eventroom_last_seen_id') || '0', 10) || 0;
+    if(id > stored) localStorage.setItem('eventroom_last_seen_id', String(id));
   }catch(e){}
   if(sb && writePasscode && id > lastMarkedReadId){
     if(immediateRemote !== false){
@@ -5881,7 +5881,7 @@ var rulesTableAvailable = false;
 var rulesRealtimeChannel = null;
 function subscribeRulesRealtime(){
   if(!sb || rulesRealtimeChannel) return;
-  rulesRealtimeChannel = sb.channel('workroom-rules-live')
+  rulesRealtimeChannel = sb.channel('eventroom-rules-live')
     .on('postgres_changes', {event: '*', schema: 'public', table: 'workroom_rules'}, function(){
       refreshRulesOnly();
     })
@@ -6022,7 +6022,7 @@ function syncSettingsFilterUi(){
 // - 캐시는 표시 전용: 서버 응답과 합치지 않으므로 삭제된 글이 되살아나지 않음
 // - 동기화 중에 도착한 실시간 글/수정/삭제만 따로 기록해 서버 결과에 재적용
 var CACHE_SCHEMA_VERSION = 1;
-var CACHE_DB_NAME = 'workroom-cache';
+var CACHE_DB_NAME = 'eventroom-cache';
 var CACHE_STORE = 'months';
 var CACHE_MAX_AGE_MS = 14 * 24 * 60 * 60 * 1000;
 var CACHE_KEEP_MONTHS = 3;
@@ -6034,7 +6034,7 @@ var cacheDbPromise = null;
 var cacheSaveTimer = null;
 
 function cacheKeyForMonth(month){
-  return 'workroom-month-v' + CACHE_SCHEMA_VERSION + ':' + month;
+  return 'eventroom-month-v' + CACHE_SCHEMA_VERSION + ':' + month;
 }
 function openCacheDb(){
   if(cacheDbPromise) return cacheDbPromise;
@@ -6155,7 +6155,7 @@ function idbCachePut(month, data){
         var keysReq = store.getAllKeys();
         keysReq.onsuccess = function(){
           var allKeys = keysReq.result || [];
-          var prefix = 'workroom-month-v' + CACHE_SCHEMA_VERSION + ':';
+          var prefix = 'eventroom-month-v' + CACHE_SCHEMA_VERSION + ':';
           var monthKeys = allKeys.filter(function(k){
             return typeof k === 'string' && k.indexOf(prefix) === 0;
           }).sort();
@@ -6163,7 +6163,7 @@ function idbCachePut(month, data){
             store.delete(monthKeys.shift());
           }
           allKeys.forEach(function(k){
-            if(typeof k === 'string' && k.indexOf('workroom-month-') === 0 && k.indexOf(prefix) !== 0){
+            if(typeof k === 'string' && k.indexOf('eventroom-month-') === 0 && k.indexOf(prefix) !== 0){
               store.delete(k);
             }
           });
@@ -6429,7 +6429,7 @@ var renderMonthData = function(data, opts){
       if(lastSeenSnapshot > persistedLastSeenId) persistedLastSeenId = lastSeenSnapshot;
       if(serverSeen > lastMarkedReadId) lastMarkedReadId = serverSeen;
       if(serverSeen > localSeen){
-        try{ localStorage.setItem('workroom_last_seen_id', String(serverSeen)); }catch(e){}
+        try{ localStorage.setItem('eventroom_last_seen_id', String(serverSeen)); }catch(e){}
       }
     }
     var unreadCount = 0;
@@ -7707,8 +7707,8 @@ setMonth = function(month, updateUrl){
 
 // === [SECTION: KEYS-NAME-DRAFT] ===
 // 방 쓰기 키 & 관리자 키 관리 (localStorage / sessionStorage)
-var TOKEN_KEY = 'workroom_write_passcode_v1';
-var ADMIN_KEY_STORAGE = 'workroom_admin_key_v1';
+var TOKEN_KEY = 'eventroom_write_passcode_v1';
+var ADMIN_KEY_STORAGE = 'eventroom_admin_key_v1';
 function storeGet(k){ try{ return sessionStorage.getItem(k) || localStorage.getItem(k) || ''; }catch(e){ return ''; } }
 function storeSet(k, v, useSession){
   try{
@@ -7947,7 +7947,7 @@ document.getElementById('adminForgetBtn').addEventListener('click', function(){
 renderAdminUi();
 
 // 작성 중 임시 저장(localStorage) & 입력칸 높이 자동 조절
-var DRAFT_KEY = 'workingroom_draft';
+var DRAFT_KEY = 'eventroom_draft';
 var draftInput = document.getElementById('draft2');
 var draftSelStart = null;
 var draftSelEnd = null;
@@ -8430,7 +8430,7 @@ draftInput.addEventListener('keydown', function(e){
 });
 
 // ===== ;단축어 확장 (기능만 먼저, 목록은 설정에서 입력) =====
-var SHORTCUT_KEY = 'workingroom_shortcuts_v1';
+var SHORTCUT_KEY = 'eventroom_shortcuts_v1';
 var shortcutList = [];
 function loadShortcutsLocal(){
   try{
@@ -8672,7 +8672,7 @@ document.addEventListener('click', function(e){
   if(plusWrap && !plusWrap.contains(e.target)) closePlusMenu(false);
 });
 
-// 사진 첨부 (Supabase Storage workroom-images)
+// 사진 첨부 (Supabase Storage eventroom-images)
 var PHOTO_MAX_BYTES = 10 * 1024 * 1024;
 var pendingPhotos = [];
 var photoInput = document.getElementById('photoInput');
@@ -8788,10 +8788,10 @@ function uploadPendingPhotos(){
       else if(file.type === 'image/webp') ext = '.webp';
       else ext = '.jpg';
       var path = Date.now() + '-' + idx + '-' + Math.random().toString(36).slice(2, 10) + ext;
-      return sb.storage.from('workroom-images').upload(path, file, {contentType: file.type || 'image/jpeg', upsert: false})
+      return sb.storage.from('eventroom-images').upload(path, file, {contentType: file.type || 'image/jpeg', upsert: false})
         .then(function(res){
           if(res.error) throw res.error;
-          var pub = sb.storage.from('workroom-images').getPublicUrl(path);
+          var pub = sb.storage.from('eventroom-images').getPublicUrl(path);
           return pub && pub.data ? pub.data.publicUrl : '';
         });
     });
@@ -8803,7 +8803,7 @@ function clearPendingPhotos(){
   pendingPhotos = [];
   renderPhotoPreview();
 }
-// 파일 첨부 (Supabase Storage workroom-images, 사진과 같은 버킷)
+// 파일 첨부 (Supabase Storage eventroom-images, 사진과 같은 버킷)
 var FILE_MAX_BYTES = 10 * 1024 * 1024;
 var pendingFiles = [];
 var fileInput = document.getElementById('fileInput');
@@ -8900,10 +8900,10 @@ function uploadPendingFiles(){
     var path = Date.now() + '-file-' + idx + '-' + Math.random().toString(36).slice(2, 10) + ext;
     var dangerousFile = /\.(html?|xhtml|xml|svg|js|mjs|php|jsp|asp|aspx|shtml)$/i.test(file.name || '') ||
       /^(text\/html|image\/svg\+xml|application\/xhtml\+xml|text\/javascript|application\/javascript)/i.test(file.type || '');
-    return sb.storage.from('workroom-images').upload(path, file, {contentType: dangerousFile ? 'application/octet-stream' : (file.type || 'application/octet-stream'), upsert: false})
+    return sb.storage.from('eventroom-images').upload(path, file, {contentType: dangerousFile ? 'application/octet-stream' : (file.type || 'application/octet-stream'), upsert: false})
       .then(function(res){
         if(res.error) throw res.error;
-        var pub = sb.storage.from('workroom-images').getPublicUrl(path);
+        var pub = sb.storage.from('eventroom-images').getPublicUrl(path);
         var url = pub && pub.data ? pub.data.publicUrl : '';
         var safeName = String(file.name || '파일').replace(/[\[\]\\\n\r]/g, ' ').trim() || '파일';
         return '[파일: ' + safeName + '](' + url + ')';
@@ -10926,7 +10926,7 @@ function subscribeRealtime(){
   if(!sb) return;
   var firstSubscribe = true;
   if(realtimeChannel){ try{ sb.removeChannel(realtimeChannel); }catch(e){} }
-  realtimeChannel = sb.channel('workroom-live', {config: {presence: {key: myName}}})
+  realtimeChannel = sb.channel('eventroom-live', {config: {presence: {key: myName}}})
     .on('postgres_changes', {event: 'INSERT', schema: 'public', table: 'messages'}, function(payload){
       var row = payload.new;
       if(!row) return;
