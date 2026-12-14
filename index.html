@@ -5375,7 +5375,7 @@ function parseEntryRecordsFromMessage(m){
   if(m.reply_to && m.reply_to.kind === 'comment') return items;
   var text = String(m.text || '');
   if(/^\[(?:성과 기록 조정|쌀숭이 조정)\]/.test(text.trim())) return items;
-  if(text.indexOf('응모') === -1 && !/^\[(?:완료|확인 필요|당첨)\]/m.test(text) && !/당첨(?!자)/.test(text)) return items;
+  if(text.indexOf('응모') === -1 && !/^\[(?:완료|확인 필요|당첨)\]/m.test(text) && !/당첨(?!\s*(?:자|발표)|됐을)/.test(text)) return items;
   var status = (/응모 완료|응모했/.test(text) && !/응모 완료는 아직 없|완료한 건 아직 없/.test(text)) ? 'done' : null;
   var currentLine = ''; function add(rawTitle, st){
     var title = cleanEntryRecordTitle(rawTitle);
@@ -5434,12 +5434,12 @@ function parseEntryRecordsFromMessage(m){
     }
     var numbered = line.match(/^\d{1,3}\s*[.)]\s*(.+)$/);
     if(numbered){
-      if(status || /당첨(?!자)/.test(line)) add(numbered[1], status || 'done');
+      if(status || /당첨(?!\s*(?:자|발표)|됐을)/.test(line)) add(numbered[1], status || 'done');
       return;
     }
     var bullet = line.match(/^[-•·*]\s*(.+)$/);
     if(bullet){
-      if(status || /당첨(?!자)/.test(line)) add(bullet[1], status || 'done');
+      if(status || /당첨(?!\s*(?:자|발표)|됐을)/.test(line)) add(bullet[1], status || 'done');
       return;
     }
     // "용산구청 유튜브 만족도 조사 응모 완료." 같은 한 줄 기록
@@ -5462,7 +5462,7 @@ function collectEntryRecords(messages){
       var prev = seen[key][norm];
       if(prev){
         // 같은 이벤트가 다시 나오면 더 확실한 상태(완료 > 확실하지 않음 > 못 함)로 맞춘다
-        if(ENTRY_RECORD_STATUS_PRIORITY[item.status] > ENTRY_RECORD_STATUS_PRIORITY[prev.status] || (item.status === 'done' && /당첨(?!자)/.test(item.line || ''))){
+        if(ENTRY_RECORD_STATUS_PRIORITY[item.status] > ENTRY_RECORD_STATUS_PRIORITY[prev.status] || (item.status === 'done' && /당첨(?!\s*(?:자|발표)|됐을)/.test(item.line || ''))){
           prev.status = item.status;
           prev.msgId = item.msgId;
           prev.msg = item.msg; prev.line = item.line;
@@ -5509,7 +5509,7 @@ function renderPerformanceList(messages, grouped){
   var totalSuccess = 0; var totalFailed = 0;
   box.innerHTML = '';
   ENTRY_RECORD_AUTHORS.forEach(function(author){
-    var records = grouped[author.key] || []; var base = records.filter(function(r){ return r.status === 'done'; }).length; var successBase = records.filter(function(r){ return /당첨(?!자)/.test((r.title || '') + ' ' + (r.line || '')); }).length; totalFailed += records.filter(function(r){ return r.status !== 'done'; }).length;
+    var records = grouped[author.key] || []; var base = records.filter(function(r){ return r.status === 'done'; }).length; var successBase = records.filter(function(r){ return /당첨(?!\s*(?:자|발표)|됐을)/.test((r.title || '') + ' ' + (r.line || '')); }).length; totalFailed += records.filter(function(r){ return r.status !== 'done'; }).length;
     var values = {
       applied: Math.max(0, base + adj[author.key].applied),
       success: Math.max(0, successBase + adj[author.key].success)
