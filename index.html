@@ -2374,7 +2374,7 @@ button.task-chip:hover{border-color:var(--ink);color:var(--ink)}
         <h2 class="sidebar-title">응모 현황</h2>
         <p class="sidebar-sub">응모 기록 · 규칙</p>
       </div>
-      <p class="sidebar-version" id="sidebarVersion">버전 1.9.0</p>
+      <p class="sidebar-version" id="sidebarVersion">버전 1.10.0</p>
       <button id="drawerCloseBtn" type="button" class="drawer-close-btn" aria-label="사이드바 닫기">✕</button>
     </div>
 
@@ -2390,7 +2390,7 @@ button.task-chip:hover{border-color:var(--ink);color:var(--ink)}
         <p class="sidebar-section-label ssalsungi-title">쌀숭이의 채굴 현황</p>
         <div class="ssalsungi-total"><span>합계</span><span id="ssalsungiTotal">0원</span></div>
         <div id="ssalsungiList" class="ssalsungi-list"></div>
-        <p class="ssalsungi-note">당첨돼서 얻은 금액을 항목별로 적고 저장하면 모든 기기에서 같은 금액을 봐요.</p>
+        <p class="ssalsungi-note">[당첨] 누가 / 기관·이벤트 / 상품 / 항목 금액원 / 사용기한 형식으로 남기면 자동으로 합산돼요. 직접 고친 금액은 그 시점까지의 합계를 대신해요.</p>
       </div>
 
       <div class="tool-block" aria-label="성과 기록">
@@ -3143,7 +3143,7 @@ button.task-chip:hover{border-color:var(--ink);color:var(--ink)}
 // === [SECTION: VERSION-MONTH-NUMBER] ===
 // Supabase 실시간 채팅 설정 (anon 키는 읽기 전용 공개 키입니다. service_role 키는 코드에 넣지 않습니다.)
 // 버전 규칙: 큰 변화 첫 숫자, 기능 추가 가운데, 작은 고침 끝 숫자. 수정할 때마다 올림.
-const APP_VERSION = '1.9.0';
+const APP_VERSION = '1.10.0';
 
 // 목록 조회 페이지네이션: Supabase 기본 상한(1000행)에 닿으면 목록이 조용히
 // 잘리므로 range로 나눠 전부 가져온다. makeQuery는 페이지마다 새 쿼리를
