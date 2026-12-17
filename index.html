@@ -5699,21 +5699,31 @@ var SSALSUNGI_CATEGORIES = ['네이버 포인트','네이버페이 쿠폰','기�
 function ssalsungiAmounts(messages){
   var amounts = {};
   SSALSUNGI_CATEGORIES.forEach(function(c){ amounts[c] = 0; });
-  // 옛 모바일상품권·문화상품권 금액은 기타에 더해서 옮긴다.
-  // 기타를 저장하면 '기타합산'으로 남겨, 옛 항목이 다시 더해지지 않게 한다.
   var legacy = {'모바일상품권': 0, '문화상품권': 0};
-  (messages || []).forEach(function(m){
-    var match = String((m && m.text) || '').trim().match(/^\[쌀숭이 조정\]\s*(네이버 포인트|네이버페이 쿠폰|기프티콘|모바일상품권|문화상품권|기타합산|기타)\s+(\d+)(?:\s|$)/);
-    if(!match) return;
-    if(match[1] === '모바일상품권' || match[1] === '문화상품권'){
-      legacy[match[1]] = Number(match[2]) || 0;
-    } else if(match[1] === '기타합산'){
-      amounts['기타'] = Number(match[2]) || 0;
-      legacy['모바일상품권'] = 0;
-      legacy['문화상품권'] = 0;
-    } else {
-      amounts[match[1]] = Number(match[2]) || 0;
-    }
+  var seenWins = {};
+  var sorted = (messages || []).slice().sort(function(a, b){ return ((a && a.id) || 0) - ((b && b.id) || 0); });
+  sorted.forEach(function(m){
+    String((m && m.text) || '').split('\n').forEach(function(rawLine){
+      var line = rawLine.trim();
+      var manual = line.match(/^\[쌀숭이 조정\]\s*(네이버 포인트|네이버페이 쿠폰|기프티콘|모바일상품권|문화상품권|기타합산|기타)\s+(\d+)(?:\s|$)/);
+      if(manual){
+        if(manual[1] === '모바일상품권' || manual[1] === '문화상품권'){
+          legacy[manual[1]] = Number(manual[2]) || 0;
+        }else if(manual[1] === '기타합산'){
+          amounts['기타'] = Number(manual[2]) || 0;
+          legacy['모바일상품권'] = 0;
+          legacy['문화상품권'] = 0;
+        }else{
+          amounts[manual[1]] = Number(manual[2]) || 0;
+        }
+        return;
+      }
+      var win = line.match(/^\[당첨\].*\/\s*(네이버 포인트|네이버페이 쿠폰|기프티콘|모바일상품권|문화상품권|기타)\s+([\d,]+)원(?:\s|\/|$)/);
+      if(!win || seenWins[line]) return;
+      seenWins[line] = true;
+      var cat = (win[1] === '모바일상품권' || win[1] === '문화상품권') ? '기타' : win[1];
+      amounts[cat] += Number(win[2].replace(/,/g, '')) || 0;
+    });
   });
   amounts['기타'] += legacy['모바일상품권'] + legacy['문화상품권'];
   return amounts;
@@ -12271,7 +12281,8 @@ subscribeRealtime();
 // === [SECTION: PATCH-NOTES] ===
 // 패치 노트 데이터와 표시. 새 버전을 낼 때 이 파일 맨 위에 항목을 추가한다.
 // 내용은 이해하기 쉽게, 뭐가 바뀌었는지만 딱딱 적는다. (새 기능/개선/수정)
-var PATCH_NOTES = [{ version: '1.9.0', date: '2026-12-15', minor: true, sections: { '새 기능': [ '더보기 안에 발표 임박 모아보기 추가 (결과 확인 필요·D-7 이내 강조·발표일 미정·지난 발표 접기)', '인증 요청 대기 마감 임박순 정렬, 기한 미정은 맨 위, 오늘 마감·기한 지남 강조', '응모 기록 위에 중복 응모 확인 칸 추가 (주소 꼬리표 떼고 비교, 제목 일부 일치도 확인 필요로 표시)' ] } },
+var PATCH_NOTES = [
+  {version: '1.10.0', date: '2026-12-18', minor: true, sections: {'새 기능': ['당첨 기록을 채팅에 남기면 쌀숭이의 채굴 현황 금액이 항목별로 자동 합산됨']}},{ version: '1.9.0', date: '2026-12-15', minor: true, sections: { '새 기능': [ '더보기 안에 발표 임박 모아보기 추가 (결과 확인 필요·D-7 이내 강조·발표일 미정·지난 발표 접기)', '인증 요청 대기 마감 임박순 정렬, 기한 미정은 맨 위, 오늘 마감·기한 지남 강조', '응모 기록 위에 중복 응모 확인 칸 추가 (주소 꼬리표 떼고 비교, 제목 일부 일치도 확인 필요로 표시)' ] } },
   { version: '1.8.0', date: '2026-12-15', minor: true, sections: { '새 기능': [ '성과 기록 이름 옆에 신청 건수 순서대로 1위부터 5위까지 순위 자동 표시' ] } },
   { version: '1.7.1', date: '2026-12-15', sections: { '수정': [ '설정 참여자 수를 6명으로 고침' ] } },
   { version: '1.7.0', date: '2026-12-15', minor: true, sections: { '새 기능': [ '새 참가자 키링과 부이 추가 (참가자 목록, @키링·@부이 언급, @전체, 읽음·확인 표시, 성과 기록 집계 포함)' ] } },
