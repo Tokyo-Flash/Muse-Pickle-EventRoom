@@ -2744,7 +2744,7 @@ button.task-chip:hover{border-color:var(--ink);color:var(--ink)}
                 <polyline points="7 10.2 9.2 12.4 13.2 7.8"></polyline>
               </svg>
               <span>응모 성공한 것 모아보기</span>
-              <span id="rulePendingState" class="settings-row-state"></span>
+              <span id="entrySuccessState" class="settings-row-state"></span>
             </button>
           </div>
           <div class="settings-list settings-list-separated">
@@ -6985,7 +6985,7 @@ function syncSettingsFilterUi(){
   if(mentionsBtn) mentionsBtn.classList.toggle('active', viewFilter === 'mentions');
   if(approvalPendingBtn) approvalPendingBtn.classList.toggle('active', viewFilter === 'approvalPending');
   var entrySuccessBtn = document.getElementById('entrySuccessBtn');
-  if(entrySuccessBtn) entrySuccessBtn.classList.toggle('active', viewFilter === 'rulePending');
+  if(entrySuccessBtn) entrySuccessBtn.classList.toggle('active', viewFilter === 'entrySuccess');
   var authPendingBtn = document.getElementById('authPendingBtn');
   if(authPendingBtn) authPendingBtn.classList.toggle('active', viewFilter === 'authPending');
   var authPendingState = document.getElementById('authPendingState');
@@ -7009,8 +7009,8 @@ function syncSettingsFilterUi(){
     headerAuthPendingBadge.textContent = authCount ? String(authCount) : '';
     headerAuthPendingBadge.hidden = !authCount;
   }
-  var rulePendingState = document.getElementById('rulePendingState');
-  if(rulePendingState && viewFilter === 'rulePending') rulePendingState.textContent = '보는 중';
+  var rulePendingState = document.getElementById('entrySuccessState');
+  if(rulePendingState) rulePendingState.textContent = viewFilter === 'entrySuccess' ? '보는 중' : '';
   if(myCommentsState) myCommentsState.textContent = viewFilter === 'myComments' ? '보는 중' : '';
   if(mentionsState) mentionsState.textContent = viewFilter === 'mentions' ? '보는 중' : '';
   if(approvalPendingState){
@@ -10431,7 +10431,7 @@ function toggleViewFilter(kind){
 document.getElementById('myCommentsBtn').addEventListener('click', function(){ toggleViewFilter('myComments'); });
 document.getElementById('mentionsBtn').addEventListener('click', function(){ toggleViewFilter('mentions'); });
 document.getElementById('approvalPendingBtn').addEventListener('click', function(){ toggleViewFilter('approvalPending'); });
-document.getElementById('entrySuccessBtn').addEventListener('click', function(){ toggleViewFilter('rulePending'); closeMobileDrawer(); });
+document.getElementById('entrySuccessBtn').addEventListener('click', function(){ toggleViewFilter('entrySuccess'); closeMobileDrawer(); });
 document.getElementById('authPendingBtn').addEventListener('click', function(){ toggleViewFilter('authPending'); });
 document.getElementById('headerAuthPendingBtn').addEventListener('click', function(){ toggleViewFilter('authPending'); });
 document.getElementById('headerMentionsBtn').addEventListener('click', function(){ toggleViewFilter('mentions'); });
