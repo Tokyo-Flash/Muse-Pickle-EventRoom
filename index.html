@@ -7487,7 +7487,7 @@ var renderMonthData = function(data, opts){
       replyFilterText.textContent = '인증 요청 대기 글 ' + displayMsgs.length + '개 모아보는 중 · 답장으로 인증 사진을 보내 주세요';
       replyFilterBar.classList.add('show');
     }else if(viewFilter === 'entrySuccess'){
-      var successIds = {}; var groupedRecords = collectEntryRecords(data.messages || []); ['assistant','muse','pickle','keyring','buoy'].forEach(function(k){ (groupedRecords[k] || []).forEach(function(item){ if(item.status === 'done') successIds[item.msgId] = true; }); }); (data.messages || []).forEach(function(m){ if(m && /\[당첨\]/.test(String(m.body || ''))) successIds[m.id] = true; });
+      var successIds = {}; var groupedRecords = collectEntryRecords(data.messages || []); Object.keys(groupedRecords).forEach(function(k){ (Array.isArray(groupedRecords[k]) ? groupedRecords[k] : []).forEach(function(item){ if(item.status === 'done') successIds[item.msgId] = true; }); }); (data.messages || []).forEach(function(m){ if(m && /\[당첨\]/.test(String(m.body || ''))) successIds[m.id] = true; });
       displayMsgs = (data.messages || []).filter(function(m){ return m && successIds[m.id]; }); [].filter(function(m){
         if(!m || ruleSeen[m.id]) return false;
         ruleSeen[m.id] = true;
