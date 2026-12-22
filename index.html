@@ -3143,7 +3143,7 @@ button.task-chip:hover{border-color:var(--ink);color:var(--ink)}
 // === [SECTION: VERSION-MONTH-NUMBER] ===
 // Supabase 실시간 채팅 설정 (anon 키는 읽기 전용 공개 키입니다. service_role 키는 코드에 넣지 않습니다.)
 // 버전 규칙: 큰 변화 첫 숫자, 기능 추가 가운데, 작은 고침 끝 숫자. 수정할 때마다 올림.
-const APP_VERSION = '1.11.5';
+const APP_VERSION = '1.11.6';
 
 // 목록 조회 페이지네이션: Supabase 기본 상한(1000행)에 닿으면 목록이 조용히
 // 잘리므로 range로 나눠 전부 가져온다. makeQuery는 페이지마다 새 쿼리를
@@ -9093,33 +9093,33 @@ function filterMentionCandidates(query){
 function bindComposerMenuItem(item, menu, selectFn){
   var startY = null;
   var startScrollTop = 0;
-  var dragged = false;
-  item.addEventListener('pointerdown', function(e){
+  var dragged = false; var handledAt = 0; if(menu && !menu.dataset.touchGuard){ menu.dataset.touchGuard = '1'; ['pointerdown','mousedown','click'].forEach(function(t){ menu.addEventListener(t, function(e){ e.stopPropagation(); if(t !== 'pointerdown') e.preventDefault(); }); }); menu.addEventListener('touchstart', function(e){ e.preventDefault(); e.stopPropagation(); }, {passive:false}); menu.addEventListener('touchend', function(e){ e.preventDefault(); e.stopPropagation(); }, {passive:false}); }
+  item.addEventListener('pointerdown', function(e){ e.stopPropagation();
     e.preventDefault();
-    if(e.pointerType !== 'touch'){ selectFn(); return; }
+    if(e.pointerType !== 'touch'){ handledAt = Date.now(); selectFn(); return; }
     startY = e.clientY;
     startScrollTop = menu ? menu.scrollTop : 0;
     dragged = false;
     try{ item.setPointerCapture(e.pointerId); }catch(err){}
   });
-  item.addEventListener('pointermove', function(e){
+  item.addEventListener('pointermove', function(e){ e.stopPropagation();
     if(startY === null || e.pointerType !== 'touch') return;
     var dy = e.clientY - startY;
     if(Math.abs(dy) > 6) dragged = true;
     if(dragged && menu) menu.scrollTop = startScrollTop - dy;
   });
-  item.addEventListener('pointerup', function(e){
+  item.addEventListener('pointerup', function(e){ e.preventDefault(); e.stopPropagation();
     if(startY === null || e.pointerType !== 'touch') return;
     var wasDragged = dragged;
     startY = null;
     dragged = false;
-    if(!wasDragged) selectFn();
+    if(!wasDragged){ handledAt = Date.now(); selectFn(); }
   });
   item.addEventListener('pointercancel', function(){
     startY = null;
     dragged = false;
   });
-  item.addEventListener('click', function(){ selectFn(); });
+  item.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); if(Date.now() - handledAt < 700) return; selectFn(); }); item.addEventListener('mousedown', function(e){ e.preventDefault(); e.stopPropagation(); }); item.addEventListener('touchstart', function(e){ e.preventDefault(); e.stopPropagation(); }, {passive:false}); item.addEventListener('touchend', function(e){ e.preventDefault(); e.stopPropagation(); }, {passive:false});
 }
 // 방향키로 활성 항목이 바뀌면 목록 스크롤을 따라가게 한다.
 function scrollActiveMenuItem(menu){
@@ -9197,7 +9197,7 @@ function selectMention(idx){
   autoResizeDraft();
   saveDraftToStorage(draftInput.value);
   draftInput.focus();
-  try{ draftInput.setSelectionRange(nextPos, nextPos); }catch(e){}
+  try{ draftInput.focus({preventScroll:true}); }catch(e){} try{ draftInput.setSelectionRange(nextPos, nextPos); }catch(e){}
 }
 draftInput.addEventListener('input', updateMentionMenu);
 draftInput.addEventListener('compositionend', updateMentionMenu);
@@ -12180,9 +12180,9 @@ function subscribeRealtime(){
     });
 }
 
-// Enter 보내기 (한글 조합 중/빈 입력/Shift+Enter 제외)
+var touchKeyboardOpen = false; function updateTouchKeyboardState(){ var vv = window.visualViewport; var diff = vv ? (window.innerHeight - vv.height) : 0; touchKeyboardOpen = document.activeElement === draftInput && diff > 140; } if(window.visualViewport){ window.visualViewport.addEventListener('resize', updateTouchKeyboardState); window.visualViewport.addEventListener('scroll', updateTouchKeyboardState); } window.addEventListener('resize', updateTouchKeyboardState); window.addEventListener('orientationchange', function(){ setTimeout(updateTouchKeyboardState, 300); }); draftInput.addEventListener('focus', function(){ setTimeout(updateTouchKeyboardState, 300); }); draftInput.addEventListener('blur', function(){ touchKeyboardOpen = false; }); // Enter 보내기: 터치 키보드(높이 차 140px 초과)에서는 줄바꿈, 물리 키보드에서는 보내기 (한글 조합 중/빈 입력/Shift+Enter 제외)
 draftInput.addEventListener('keydown', function(e){
-  if(e.key !== 'Enter' || e.shiftKey || e.isComposing || e.keyCode === 229) return;
+  if(e.key !== 'Enter' || e.shiftKey || e.isComposing || e.keyCode === 229) return; updateTouchKeyboardState(); if(touchKeyboardOpen) return;
   e.preventDefault();
   if(!this.value.trim() && !pendingPhotos.length && !pendingFiles.length) return;
   document.getElementById('sendBtn').click();
