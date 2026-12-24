@@ -3143,7 +3143,7 @@ button.task-chip:hover{border-color:var(--ink);color:var(--ink)}
 // === [SECTION: VERSION-MONTH-NUMBER] ===
 // Supabase 실시간 채팅 설정 (anon 키는 읽기 전용 공개 키입니다. service_role 키는 코드에 넣지 않습니다.)
 // 버전 규칙: 큰 변화 첫 숫자, 기능 추가 가운데, 작은 고침 끝 숫자. 수정할 때마다 올림.
-const APP_VERSION = '1.11.10';
+const APP_VERSION = '1.11.11';
 
 // 목록 조회 페이지네이션: Supabase 기본 상한(1000행)에 닿으면 목록이 조용히
 // 잘리므로 range로 나눠 전부 가져온다. makeQuery는 페이지마다 새 쿼리를
@@ -10775,34 +10775,33 @@ var assignPrevFocus = null;
 
 function attachMemberRowPress(row, name){
   var timer = null;
-  var startX = 0, startY = 0;
+  var startX = 0, startY = 0; var longPressed = false;
   function cancel(){
     if(timer){ clearTimeout(timer); timer = null; }
   }
   row.addEventListener('pointerdown', function(e){
     if(e.isPrimary === false || (e.button != null && e.button !== 0)) return;
-    startX = e.clientX; startY = e.clientY;
+    longPressed = false; startX = e.clientX; startY = e.clientY;
     cancel();
     timer = setTimeout(function(){
       timer = null;
-      openMemberMenu(name, row);
-    }, 500);
+      openMemberMenu(name, row); longPressed = true; }, 500);
   });
   row.addEventListener('pointermove', function(e){
     if(Math.abs(e.clientX - startX) > 10 || Math.abs(e.clientY - startY) > 10) cancel();
   });
-  row.addEventListener('pointerup', cancel);
+  row.addEventListener('pointerup', cancel); row.addEventListener('click', function(e){ if(longPressed){ longPressed = false; e.preventDefault(); return; } setMyName(name); });
   row.addEventListener('pointercancel', cancel);
   row.addEventListener('pointerleave', cancel);
   row.addEventListener('contextmenu', function(e){
     e.preventDefault();
     cancel();
-    openMemberMenu(name, row);
+    longPressed = true; openMemberMenu(name, row);
   });
   row.addEventListener('keydown', function(e){
     if(e.key === 'Enter' || e.key === ' '){
       e.preventDefault();
-      openMemberMenu(name, row);
+      setMyName(name);
     }
   });
 }
@@ -11664,7 +11663,7 @@ document.querySelectorAll('#msgMenuOverlay [data-act]').forEach(function(btn){
   var gestureState = 'idle'; // 'idle' | 'pending' | 'swiping' | 'menu' | 'scrolling'
   var activePointerId = null;
   var pressTimer = null;
-  var startX = 0, startY = 0;
+  var startX = 0, startY = 0; var longPressed = false;
   var targetEl = null;
   var targetId = null;
   var canSwipe = false;
