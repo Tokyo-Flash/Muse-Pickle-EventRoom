@@ -724,7 +724,7 @@ button.decision-work-toggle:hover{border-color:#14508c}
 .author-dot.pickle{background:#7FB8D9}
 .author-dot.assistant{background:#8FBC7A}
 .author-dot.keyring{background:#D98A9E}
-.author-dot.buoy{background:#5FA8A0}
+.author-dot.buoy{background:#5FA8A0}.author-dot.bird{background:#3A9AD9}
 .msg-meta .who{font-size:12.5px;font-weight:700;color:var(--ink-sub);white-space:nowrap}
 .msg-meta .msg-id{font-variant-numeric:tabular-nums;user-select:none;-webkit-user-select:none}
 .msg-meta .msg-id.jumpable{cursor:pointer;text-decoration:underline;text-underline-offset:2px}
@@ -1102,13 +1102,13 @@ button.decision-work-toggle:hover{border-color:#14508c}
 .bubble.pickle{background:var(--surface);border:1.5px solid var(--pickle-line)}
 .bubble.assistant{background:var(--surface);border:1.5px solid var(--assistant-line)}
 .bubble.keyring{background:var(--surface);border:1.5px solid var(--keyring-line)}
-.bubble.buoy{background:var(--surface);border:1.5px solid var(--buoy-line)}
+.bubble.buoy{background:var(--surface);border:1.5px solid var(--buoy-line)}.bubble.bird{background:var(--surface);border:1.5px solid var(--bird-line)}
 .msg-row.mine .bubble{background:var(--surface);border-color:var(--border-strong);color:var(--ink);border-bottom-right-radius:4px}
 .msg-row.mine .bubble.muse{border:1.5px solid var(--muse-line)}
 .msg-row.mine .bubble.pickle{border:1.5px solid var(--pickle-line)}
 .msg-row.mine .bubble.assistant{border:1.5px solid var(--assistant-line)}
 .msg-row.mine .bubble.keyring{border:1.5px solid var(--keyring-line)}
-.msg-row.mine .bubble.buoy{border:1.5px solid var(--buoy-line)}
+.msg-row.mine .bubble.buoy{border:1.5px solid var(--buoy-line)}.msg-row.mine .bubble.bird{border:1.5px solid var(--bird-line)}
 .bubble.user{border:1.5px solid #9B7ED9}
 .msg-row.mine .bubble.user{border:1.5px solid #9B7ED9}
 .bubble.proposal-pending{
@@ -2629,7 +2629,7 @@ button.task-chip:hover{border-color:var(--ink);color:var(--ink)}
           <button type="button" class="search-chip" data-search-author="피클" aria-pressed="false"><span class="author-dot pickle" aria-hidden="true"></span>피클</button>
           <button type="button" class="search-chip" data-search-author="보조뮤즈" aria-pressed="false"><span class="author-dot assistant" aria-hidden="true"></span>보조뮤즈</button>
           <button type="button" class="search-chip" data-search-author="키링" aria-pressed="false"><span class="author-dot keyring" aria-hidden="true"></span>키링</button>
-          <button type="button" class="search-chip" data-search-author="부이" aria-pressed="false"><span class="author-dot buoy" aria-hidden="true"></span>부이</button>
+          <button type="button" class="search-chip" data-search-author="부이" aria-pressed="false"><span class="author-dot buoy" aria-hidden="true"></span>부이</button><button type="button" class="search-chip" data-search-author="버드" aria-pressed="false"><span class="author-dot bird" aria-hidden="true"></span>버드</button>
           <button type="button" class="search-chip" data-search-author="심승보" aria-pressed="false"><span class="author-dot me" aria-hidden="true"></span>심승보</button>
         </div>
         <div class="search-filter-row" role="group" aria-label="종류 필터">
@@ -2691,7 +2691,7 @@ button.task-chip:hover{border-color:var(--ink);color:var(--ink)}
         </div>
 
         <div>
-          <p class="settings-group-label">참여자 6명</p>
+          <p class="settings-group-label">참여자 7명</p>
           <div class="settings-list" id="settingsMembers"></div>
         </div>
 
@@ -2862,7 +2862,7 @@ button.task-chip:hover{border-color:var(--ink);color:var(--ink)}
             <button type="button" class="task-opt-btn" data-task-assignee="피클" aria-pressed="false"><span class="author-dot pickle" aria-hidden="true"></span>피클</button>
             <button type="button" class="task-opt-btn" data-task-assignee="보조뮤즈" aria-pressed="false"><span class="author-dot assistant" aria-hidden="true"></span>보조뮤즈</button>
             <button type="button" class="task-opt-btn" data-task-assignee="키링" aria-pressed="false"><span class="author-dot keyring" aria-hidden="true"></span>키링</button>
-            <button type="button" class="task-opt-btn" data-task-assignee="부이" aria-pressed="false"><span class="author-dot buoy" aria-hidden="true"></span>부이</button>
+            <button type="button" class="task-opt-btn" data-task-assignee="부이" aria-pressed="false"><span class="author-dot buoy" aria-hidden="true"></span>부이</button><button type="button" class="task-opt-btn" data-task-assignee="버드" aria-pressed="false"><span class="author-dot bird" aria-hidden="true"></span>버드</button>
           </div>
         </div>
         <p id="taskModalMeta" class="task-modal-meta" hidden></p>
@@ -2970,7 +2970,7 @@ button.task-chip:hover{border-color:var(--ink);color:var(--ink)}
         <button type="button" class="msg-menu-action" data-identity-name="피클" aria-pressed="false"><span class="author-dot pickle" aria-hidden="true"></span><span>피클</span><span class="name-picker-check" aria-hidden="true"></span></button>
         <button type="button" class="msg-menu-action" data-identity-name="보조뮤즈" aria-pressed="false"><span class="author-dot assistant" aria-hidden="true"></span><span>보조뮤즈</span><span class="name-picker-check" aria-hidden="true"></span></button>
         <button type="button" class="msg-menu-action" data-identity-name="키링" aria-pressed="false"><span class="author-dot keyring" aria-hidden="true"></span><span>키링</span><span class="name-picker-check" aria-hidden="true"></span></button>
-        <button type="button" class="msg-menu-action" data-identity-name="부이" aria-pressed="false"><span class="author-dot buoy" aria-hidden="true"></span><span>부이</span><span class="name-picker-check" aria-hidden="true"></span></button>
+        <button type="button" class="msg-menu-action" data-identity-name="부이" aria-pressed="false"><span class="author-dot buoy" aria-hidden="true"></span><span>부이</span><span class="name-picker-check" aria-hidden="true"></span></button><button type="button" class="msg-menu-action" data-identity-name="버드" aria-pressed="false"><span class="author-dot bird" aria-hidden="true"></span><span>버드</span><span class="name-picker-check" aria-hidden="true"></span></button>
       </div>
     </div>
   </div>
@@ -3143,7 +3143,7 @@ button.task-chip:hover{border-color:var(--ink);color:var(--ink)}
 // === [SECTION: VERSION-MONTH-NUMBER] ===
 // Supabase 실시간 채팅 설정 (anon 키는 읽기 전용 공개 키입니다. service_role 키는 코드에 넣지 않습니다.)
 // 버전 규칙: 큰 변화 첫 숫자, 기능 추가 가운데, 작은 고침 끝 숫자. 수정할 때마다 올림.
-const APP_VERSION = '1.11.7';
+const APP_VERSION = '1.11.8';
 
 // 목록 조회 페이지네이션: Supabase 기본 상한(1000행)에 닿으면 목록이 조용히
 // 잘리므로 range로 나눠 전부 가져온다. makeQuery는 페이지마다 새 쿼리를
@@ -3523,7 +3523,7 @@ function escAttr(s){return esc(s).replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
 
 // 이름 선택 (셋톡처럼 이 브라우저에서 누구로 활동할지 고름. 권한은 키가 따로 정함)
 var IDENTITY_KEY = 'eventroom_identity_v1';
-var IDENTITY_NAMES = ['심승보', '뮤즈', '피클', '보조뮤즈', '키링', '부이'];
+var IDENTITY_NAMES = ['심승보', '뮤즈', '피클', '보조뮤즈', '키링', '부이', '버드'];
 function normalizeIdentityName(who){
   var s = String(who || '').trim();
   if(s === '나(심승보)' || s === '심승보') return '심승보';
@@ -3531,7 +3531,7 @@ function normalizeIdentityName(who){
   if(s === '피클') return '피클';
   if(s === '보조 뮤즈' || s === '보조뮤즈') return '보조뮤즈';
   if(s === '키링') return '키링';
-  if(s === '부이') return '부이';
+  if(s === '부이') return '부이'; if(s === '버드') return '버드';
   return '';
 }
 function loadMyName(){
@@ -3708,7 +3708,7 @@ function currentDateString(){
 // === [SECTION: RENDER-TEXT-REPLY-APPROVAL] ===
 function renderMentions(text){
   var B = '(?=님(?![0-9A-Za-z_가-힣])|(?![0-9A-Za-z_가-힣]))';
-  var re = new RegExp('(^|[^0-9A-Za-z_가-힣@])(@?보조\\s*뮤즈|@전체|@all|@?(?:승보님|심승보)|@?(?:뮤즈|Muse|Claude)|@?피클|@?키링|@?부이)' + B, 'gi');
+  var re = new RegExp('(^|[^0-9A-Za-z_가-힣@])(@?보조\\s*뮤즈|@전체|@all|@?(?:승보님|심승보)|@?(?:뮤즈|Muse|Claude)|@?피클|@?키링|@?부이|@?버드)' + B, 'gi');
   return esc(text).replace(re, function(m, prefix, body){
     var name = body.replace(/^@/, '');
     if(/^보조\s*뮤즈$/.test(name)){
@@ -3718,7 +3718,7 @@ function renderMentions(text){
     if(name === '승보님' || name === '심승보') return prefix + '<span class="mention">@' + name + '</span>';
     if(name === '피클') return prefix + '<span class="mention">@피클</span>';
     if(name === '키링') return prefix + '<span class="mention">@키링</span>';
-    if(name === '부이') return prefix + '<span class="mention">@부이</span>';
+    if(name === '부이') return prefix + '<span class="mention">@부이</span>'; if(name === '버드') return prefix + '<span class="mention">@버드</span>';
     return prefix + '<span class="mention">@뮤즈</span>';
   });
 }
@@ -4100,7 +4100,7 @@ function normalizeTaskAssignee(val){
   if(a === '피클') return '피클';
   if(a === '보조뮤즈' || a === '보조 뮤즈') return '보조뮤즈';
   if(a === '키링') return '키링';
-  if(a === '부이') return '부이';
+  if(a === '부이') return '부이'; if(a === '버드') return '버드';
   return null;
 }
 var listMapCaches = {};
@@ -4246,7 +4246,7 @@ function whoDotClass(who){
   if(s === '피클') return ' pickle';
   if(s === '보조 뮤즈' || s === '보조뮤즈') return ' assistant';
   if(s === '키링') return ' keyring';
-  if(s === '부이') return ' buoy';
+  if(s === '부이') return ' buoy'; if(s === '버드') return ' bird';
   if(s === '나(심승보)' || s === '심승보') return ' me';
   return '';
 }
@@ -4662,7 +4662,7 @@ function updateWorkStatus(messages){
     '피클': {working: false, site: ''},
     '보조뮤즈': {working: false, site: ''},
     '키링': {working: false, site: ''},
-    '부이': {working: false, site: ''}
+    '부이': {working: false, site: ''}, '버드': {working: false, site: ''}
   };
   // 부정 표현(안·못·전·하지 등)은 '작업 시작' 바로 뒤에서만 검사한다.
   // 글 뒤쪽 아무 곳의 '안/전'(예: 버전, 전체, 동안)에 걸리면 시작 보고를 놓치던 버그 수정.
@@ -5412,7 +5412,7 @@ var ENTRY_RECORD_AUTHORS = [
   {key: 'assistant', label: '보조 뮤즈'},
   {key: 'pickle', label: '피클'},
   {key: 'keyring', label: '키링'},
-  {key: 'buoy', label: '부이'}
+  {key: 'buoy', label: '부이'}, {key: 'bird', label: '버드'}
 ];
 var ENTRY_RECORD_STATUS_LABELS = {done: '완료', uncertain: '확실하지 않음', failed: '못 함'};
 var ENTRY_RECORD_STATUS_PRIORITY = {done: 3, uncertain: 2, failed: 1};
@@ -5422,7 +5422,7 @@ function entryRecordAuthorKey(author){
   if(s === 'Muse' || s === '뮤즈') return 'muse';
   if(s === '피클') return 'pickle';
   if(s === '키링') return 'keyring';
-  if(s === '부이') return 'buoy';
+  if(s === '부이') return 'buoy'; if(s === '버드') return 'bird';
   return null;
 }
 function cleanEntryRecordTitle(raw){
@@ -5534,7 +5534,7 @@ function parseEntryRecordsFromMessage(m){
   return items;
 }
 function collectEntryRecords(messages){
-  var grouped = {assistant: [], muse: [], pickle: [], keyring: [], buoy: []};
+  var grouped = {assistant: [], muse: [], pickle: [], keyring: [], buoy: [], bird: []};
   var seenByUrl={};var seenByTitle={};function normEntryUrl(u){try{var x=new URL(u);x.hash='';['utm_source','utm_medium','utm_campaign','utm_term','utm_content','fbclid','gclid'].forEach(function(p){x.searchParams.delete(p);});return (x.protocol+'//'+x.host+x.pathname.replace(/\/+$/,'')+(x.search||'')).toLowerCase();}catch(e){return String(u||'').trim().toLowerCase().replace(/\/+$/,'');}}function entryRecordUrl(item){var src=String((item&&item.line)||'')+' '+String((item&&item.title)||'');var m=src.match(/https?:\/\/[^\s<>"')\]]+/i);return m?normEntryUrl(m[0].replace(/[.,;]+$/,'')):'';}
   var order = 0;
   (messages || []).slice().sort(function(a, b){ return (a.id || 0) - (b.id || 0); }).forEach(function(m){
@@ -5567,15 +5567,15 @@ function collectEntryRecords(messages){
   return grouped;
 }
 
-/* 카운팅 규칙 1.11.1: 신청은 응모완료 기록과 기관/보상/날짜/주소 형식의 옛 한 줄 기록, 응모 완료 목록 아래 항목만 센다. 설명·안내·논의 문장은 세지 않는다. 중복 의심은 지우지 않고 확인 필요로 표시하며 신청 건수에서만 뺀다. 성공은 당첨 기록과 응모 기록이 맞을 때만 센다. */ function cleanEntryRecordTitle2(raw){ var t = String(raw || '').trim(); t = t.replace(/^\[(?:완료|응모완료|확인필요|확인 필요)\]\s*/, ''); if(t.charAt(0) === '[' && t.indexOf(']') > 0) t = t.slice(1, t.indexOf(']')); t = t.replace(/^(@\S+\s*)+/, ''); t = t.replace(/^(?:응모\s*완료\s*)?\d+\s*건\s*[:：]\s*/, ''); t = t.replace(/^(?:공공기관|지자체|기업|브랜드|채널|공공|민간)\s+/, ''); t = cleanEntryRecordTitle(t); t = t.replace(/\s*\([^)]*(?:마감|발표)[^)]*\)\s*.*$/, ''); t = t.replace(/\s*(?:구글폼|폼)?\s*제출 확인했어.*$/, ''); t = t.replace(/\s+(?:댓글 완료|폼 제출 완료|제출 완료)$/, ''); return t.replace(/[.!。]+$/, '').trim(); } function entryRecordTitleOk(t, structured, st){ if(!t || t.length < 2) return false; if(/^@/.test(t)) return false; var stripped = t.replace(/@[^\s]+/g, ' ').replace(/\b(?:나|내가|저|제가|우리|너|네가)\b/g, ' ').trim(); if(stripped.length < 2) return false; if(/^\d+\s*건$/.test(t)) return false; if(st === 'done'){ if(/했어|했어요|했습니다|해요|있어요|없어요|있어|없어|이에요|예요|입니다|기록해|기록을|기록이|기록으로|캡처|스크린샷|중단|제외했|필요해|못 했|못했|안 됐|게시했|제출했|완료했|응모했|올려요|남기고|확인되지|좋겠어|불가야|미확인$|왔다$/.test(t)) return false; if(/응모 완료|응모 기록|확인 표시|앞으로|이미 참여한|떴어|해줘|할게|주세요|중복/.test(t)) return false; if(!structured && t.length < 12 && !/(이벤트|조사|설문|퀴즈|투표|캠페인|공모|EVENT|만족도|댓글|구독|인증|참여|미션|테스트|게임|챌린지|평가|모집|체험단|서포터즈|소원|응원|후기|뉴스레터|웹진|소식지|홈페이지|누리집|SNS|유튜브|인스타그램|블로그|정책제안|십자말풀이|정답)/i.test(t)) return false; } return true; } function parseEntryRecordsFromMessage(m){ var items = []; if(!m || !entryRecordAuthorKey(m.author)) return items; if(m.reply_to && m.reply_to.kind === 'comment') return items; var text = String(m.text || ''); if(/^\[(?:성과 기록 조정|쌀숭이 조정)\]/.test(text.trim())) return items; var status = null; var currentLine = ''; function add(rawTitle, st, structured){ var title = cleanEntryRecordTitle2(rawTitle); if(!entryRecordTitleOk(title, structured, st || 'done')) return; items.push({title: title, status: st || 'done', msgId: m.id, msg: m, line: currentLine}); } function slashRecord(body){ var sm = body.match(/^(.+?)\s+\/\s+(.+?)\s+\/\s+([^\/]+?)(?:\s+\/\s+(https?:\/\/\S+))?\s*$/); if(!sm) return false; if(!/(원|권|포인트|상품|기프티콘|쿠폰|경품|추첨|명)/.test(sm[2])) return false; if(!/(발표|마감|미정|\d{4}-\d{2}-\d{2}|\d{1,2}\/\d{1,2}|오늘|내일)/.test(sm[3])) return false; add(sm[1], 'done', true); return true; } text.split(String.fromCharCode(10)).forEach(function(rawLine){ var line = String(rawLine || '').trim().replace(/^>\s*/, ''); currentLine = line; if(!line) return; if(/^\[(?:당첨|정정)\]/.test(line)) return; if(/[①-⑳]/.test(line)){ if(status) line.split(/[①-⑳]/).slice(1).forEach(function(seg){ currentLine = seg; add(seg, status, false); }); return; } if(/응모\s*완료(?:한)?\s*\d+\s*건\s*(?:은|는|이|가|을|를|도|만)(?:\s|$)/.test(line)) return; var body = line.replace(/^\d{1,3}\s*[.)]\s*/, '').replace(/^[-•·*]\s*/, ''); var bm = body.match(/^\[응모완료\]\s*(.+)$/); if(bm){ if(!slashRecord(bm[1])) add(bm[1], 'done', true); return; } bm = body.match(/^\[확인필요\]\s*(.+)$/); if(bm){ add(bm[1], 'uncertain', true); return; } bm = body.match(/^\[완료\]\s*(.+)$/); if(bm){ add(bm[1], 'done', true); return; } bm = body.match(/^\[([^\]]+)\]\s*(?:—|–|-)\s*/); if(bm && /(https?:\/\/|마감|발표)/.test(bm[1])){ add(bm[1], 'done', true); return; } if(slashRecord(body)) return; if(/^(?:확실하지 않음|확인 필요)\s*[:：]?$/.test(line) || (/확실하지 않|완료 문구가 안|제출했지만/.test(line) && (/[:：]\s*$/.test(line) || /건/.test(line)))){ status = 'uncertain'; return; } if(/^(?:못 함|응모 못 함|실패)\s*[:：]?$/.test(line) || (/응모 못 한|응모 못함|응모 실패|못 한\s*\d+\s*건/.test(line) && (/[:：]\s*$/.test(line) || /건/.test(line)))){ status = 'failed'; return; } if(/맡은 목록|응모할 목록|담당 목록|응모 완료는 아직 없|완료한 건 아직 없/.test(line)){ status = null; return; } if(/^(?:완료|응모 완료)(?:한)?\s*(?:목록)?\s*[:：]$/.test(line)){ status = 'done'; return; } if(/응모\s*완료/.test(line) && (!/기록|계산|설명|안내|남기|표시/.test(line) || /응모\s*완료(?:했던|한)\s*\d+\s*(?:건|곳)/.test(line)) && line.indexOf(' / ') === -1 && (/[:：]\s*$/.test(line) || /응모\s*완료(?:했던|한)?\s*\d+\s*(?:건|곳)/.test(line) || /응모\s*완료(?:했어|했어요|했습니다)?[.!]?$/.test(line))){ status = 'done'; return; } var inline = line.match(/^응모 완료\s*[:：]\s*(.+)$/); if(inline){ add(inline[1], 'done', false); return; } var sentence = line.match(/응모\s*완료(?:했어|했어요|했습니다|함)?\s*[.!。:：-]?\s+(.+)$/); if(sentence && sentence[1].indexOf(' / ') !== -1 && /(https?:\/\/|마감|발표|\d{4}-\d{2}-\d{2})/.test(sentence[1])){ if(!slashRecord(sentence[1].split(/\.(?:\s|$)/)[0])) add(sentence[1], 'done', true); return; } var numbered = line.match(/^\d{1,3}\s*[.)]\s*(.+)$/); var bullet = line.match(/^[-•·*]\s*(.+)$/); var itemText = numbered ? numbered[1] : (bullet ? bullet[1] : null); if(itemText){ if(status) add(itemText, status, false); else if(/\([^)]*(?:마감|발표)[^)]*\)/.test(itemText) && /(원|권|포인트)/.test(itemText)) add(itemText, 'done', true); return; } var single = line.match(/^(.{2,}?)\s+응모 완료(?:했어|했어요|했습니다)?[.!]?$/); if(single && !/^(나|내가|저|우리)\b/.test(single[1])) add(single[1], 'done', false); }); return items; } function collectEntryRecords(messages){ var grouped = {assistant: [], muse: [], pickle: [], keyring: [], buoy: []}; var order = 0; var sorted = (messages || []).slice().sort(function(a, b){ return (a.id || 0) - (b.id || 0); }); sorted.forEach(function(m){ var key = entryRecordAuthorKey(m && m.author); if(!key) return; parseEntryRecordsFromMessage(m).forEach(function(item){ item.order = order++; grouped[key].push(item); }); }); function normTitle(t){ return String(t || '').toLowerCase().replace(/[\s·・\-_()（）\[\]『』「」.,:：/]/g, '').replace(/^\d{4}년?/, ''); } function itemUrl(item){ var mm = String((item && item.line) || '').match(/https?:\/\/[^\s<>"')\]]+/i); return mm ? mm[0].replace(/[.,;]+$/, '').replace(/\/+$/, '').toLowerCase() : ''; } ENTRY_RECORD_AUTHORS.forEach(function(author){ var list = grouped[author.key]; list.forEach(function(item, idx){ var norm = normTitle(item.title); var url = itemUrl(item); for(var i = 0; i < idx; i++){ var prev = list[i]; var prevNorm = normTitle(prev.title); var prevUrl = itemUrl(prev); var same = (url && prevUrl && url === prevUrl) || (norm && norm === prevNorm) || (Math.min(norm.length, prevNorm.length) >= 12 && (norm.indexOf(prevNorm) !== -1 || prevNorm.indexOf(norm) !== -1)); if(!same) continue; if(prev.status !== 'done' && item.status === 'done' && !prev.dupSuspect) prev.dupSuspect = true; else item.dupSuspect = true; break; } }); }); sorted.forEach(function(m){ String((m && m.text) || '').split(String.fromCharCode(10)).forEach(function(rawLine){ var line = String(rawLine || '').trim(); var wm = line.match(/^\[당첨\]\s*(.+)$/); if(!wm) return; var segs = wm[1].split(/\s+\/\s+/); var key = entryRecordAuthorKey(segs[0]) || entryRecordAuthorKey(m.author); if(!key || segs.length < 2) return; var eventNorm = normTitle(segs[1]); if(eventNorm.length < 4) return; var hit = null; grouped[key].forEach(function(item){ if(hit || item.status !== 'done' || item.dupSuspect || item.success) return; var tNorm = normTitle(item.title); var lNorm = normTitle(item.line); var aliasHit = (eventNorm === '중소기업중앙회' || eventNorm === '중소벤처기업부') && tNorm.indexOf('참괜찮은강소기업') !== -1; if(aliasHit || tNorm.indexOf(eventNorm) !== -1 || eventNorm.indexOf(tNorm) !== -1 || lNorm.indexOf(eventNorm) !== -1) hit = item; }); if(hit){ hit.success = true; hit.successMsgId = m.id; hit.successLine = line; } }); }); ENTRY_RECORD_AUTHORS.forEach(function(a){ grouped[a.key].sort(function(x, y){ var d = ENTRY_RECORD_STATUS_PRIORITY[y.status] - ENTRY_RECORD_STATUS_PRIORITY[x.status]; return d !== 0 ? d : x.order - y.order; }); }); grouped.total = ENTRY_RECORD_AUTHORS.reduce(function(sum, a){ return sum + grouped[a.key].length; }, 0); return grouped; } // 성과 기록: 신청 건수는 응모 완료 기록에서 자동 계산하고,
+/* 카운팅 규칙 1.11.1: 신청은 응모완료 기록과 기관/보상/날짜/주소 형식의 옛 한 줄 기록, 응모 완료 목록 아래 항목만 센다. 설명·안내·논의 문장은 세지 않는다. 중복 의심은 지우지 않고 확인 필요로 표시하며 신청 건수에서만 뺀다. 성공은 당첨 기록과 응모 기록이 맞을 때만 센다. */ function cleanEntryRecordTitle2(raw){ var t = String(raw || '').trim(); t = t.replace(/^\[(?:완료|응모완료|확인필요|확인 필요)\]\s*/, ''); if(t.charAt(0) === '[' && t.indexOf(']') > 0) t = t.slice(1, t.indexOf(']')); t = t.replace(/^(@\S+\s*)+/, ''); t = t.replace(/^(?:응모\s*완료\s*)?\d+\s*건\s*[:：]\s*/, ''); t = t.replace(/^(?:공공기관|지자체|기업|브랜드|채널|공공|민간)\s+/, ''); t = cleanEntryRecordTitle(t); t = t.replace(/\s*\([^)]*(?:마감|발표)[^)]*\)\s*.*$/, ''); t = t.replace(/\s*(?:구글폼|폼)?\s*제출 확인했어.*$/, ''); t = t.replace(/\s+(?:댓글 완료|폼 제출 완료|제출 완료)$/, ''); return t.replace(/[.!。]+$/, '').trim(); } function entryRecordTitleOk(t, structured, st){ if(!t || t.length < 2) return false; if(/^@/.test(t)) return false; var stripped = t.replace(/@[^\s]+/g, ' ').replace(/\b(?:나|내가|저|제가|우리|너|네가)\b/g, ' ').trim(); if(stripped.length < 2) return false; if(/^\d+\s*건$/.test(t)) return false; if(st === 'done'){ if(/했어|했어요|했습니다|해요|있어요|없어요|있어|없어|이에요|예요|입니다|기록해|기록을|기록이|기록으로|캡처|스크린샷|중단|제외했|필요해|못 했|못했|안 됐|게시했|제출했|완료했|응모했|올려요|남기고|확인되지|좋겠어|불가야|미확인$|왔다$/.test(t)) return false; if(/응모 완료|응모 기록|확인 표시|앞으로|이미 참여한|떴어|해줘|할게|주세요|중복/.test(t)) return false; if(!structured && t.length < 12 && !/(이벤트|조사|설문|퀴즈|투표|캠페인|공모|EVENT|만족도|댓글|구독|인증|참여|미션|테스트|게임|챌린지|평가|모집|체험단|서포터즈|소원|응원|후기|뉴스레터|웹진|소식지|홈페이지|누리집|SNS|유튜브|인스타그램|블로그|정책제안|십자말풀이|정답)/i.test(t)) return false; } return true; } function parseEntryRecordsFromMessage(m){ var items = []; if(!m || !entryRecordAuthorKey(m.author)) return items; if(m.reply_to && m.reply_to.kind === 'comment') return items; var text = String(m.text || ''); if(/^\[(?:성과 기록 조정|쌀숭이 조정)\]/.test(text.trim())) return items; var status = null; var currentLine = ''; function add(rawTitle, st, structured){ var title = cleanEntryRecordTitle2(rawTitle); if(!entryRecordTitleOk(title, structured, st || 'done')) return; items.push({title: title, status: st || 'done', msgId: m.id, msg: m, line: currentLine}); } function slashRecord(body){ var sm = body.match(/^(.+?)\s+\/\s+(.+?)\s+\/\s+([^\/]+?)(?:\s+\/\s+(https?:\/\/\S+))?\s*$/); if(!sm) return false; if(!/(원|권|포인트|상품|기프티콘|쿠폰|경품|추첨|명)/.test(sm[2])) return false; if(!/(발표|마감|미정|\d{4}-\d{2}-\d{2}|\d{1,2}\/\d{1,2}|오늘|내일)/.test(sm[3])) return false; add(sm[1], 'done', true); return true; } text.split(String.fromCharCode(10)).forEach(function(rawLine){ var line = String(rawLine || '').trim().replace(/^>\s*/, ''); currentLine = line; if(!line) return; if(/^\[(?:당첨|정정)\]/.test(line)) return; if(/[①-⑳]/.test(line)){ if(status) line.split(/[①-⑳]/).slice(1).forEach(function(seg){ currentLine = seg; add(seg, status, false); }); return; } if(/응모\s*완료(?:한)?\s*\d+\s*건\s*(?:은|는|이|가|을|를|도|만)(?:\s|$)/.test(line)) return; var body = line.replace(/^\d{1,3}\s*[.)]\s*/, '').replace(/^[-•·*]\s*/, ''); var bm = body.match(/^\[응모완료\]\s*(.+)$/); if(bm){ if(!slashRecord(bm[1])) add(bm[1], 'done', true); return; } bm = body.match(/^\[확인필요\]\s*(.+)$/); if(bm){ add(bm[1], 'uncertain', true); return; } bm = body.match(/^\[완료\]\s*(.+)$/); if(bm){ add(bm[1], 'done', true); return; } bm = body.match(/^\[([^\]]+)\]\s*(?:—|–|-)\s*/); if(bm && /(https?:\/\/|마감|발표)/.test(bm[1])){ add(bm[1], 'done', true); return; } if(slashRecord(body)) return; if(/^(?:확실하지 않음|확인 필요)\s*[:：]?$/.test(line) || (/확실하지 않|완료 문구가 안|제출했지만/.test(line) && (/[:：]\s*$/.test(line) || /건/.test(line)))){ status = 'uncertain'; return; } if(/^(?:못 함|응모 못 함|실패)\s*[:：]?$/.test(line) || (/응모 못 한|응모 못함|응모 실패|못 한\s*\d+\s*건/.test(line) && (/[:：]\s*$/.test(line) || /건/.test(line)))){ status = 'failed'; return; } if(/맡은 목록|응모할 목록|담당 목록|응모 완료는 아직 없|완료한 건 아직 없/.test(line)){ status = null; return; } if(/^(?:완료|응모 완료)(?:한)?\s*(?:목록)?\s*[:：]$/.test(line)){ status = 'done'; return; } if(/응모\s*완료/.test(line) && (!/기록|계산|설명|안내|남기|표시/.test(line) || /응모\s*완료(?:했던|한)\s*\d+\s*(?:건|곳)/.test(line)) && line.indexOf(' / ') === -1 && (/[:：]\s*$/.test(line) || /응모\s*완료(?:했던|한)?\s*\d+\s*(?:건|곳)/.test(line) || /응모\s*완료(?:했어|했어요|했습니다)?[.!]?$/.test(line))){ status = 'done'; return; } var inline = line.match(/^응모 완료\s*[:：]\s*(.+)$/); if(inline){ add(inline[1], 'done', false); return; } var sentence = line.match(/응모\s*완료(?:했어|했어요|했습니다|함)?\s*[.!。:：-]?\s+(.+)$/); if(sentence && sentence[1].indexOf(' / ') !== -1 && /(https?:\/\/|마감|발표|\d{4}-\d{2}-\d{2})/.test(sentence[1])){ if(!slashRecord(sentence[1].split(/\.(?:\s|$)/)[0])) add(sentence[1], 'done', true); return; } var numbered = line.match(/^\d{1,3}\s*[.)]\s*(.+)$/); var bullet = line.match(/^[-•·*]\s*(.+)$/); var itemText = numbered ? numbered[1] : (bullet ? bullet[1] : null); if(itemText){ if(status) add(itemText, status, false); else if(/\([^)]*(?:마감|발표)[^)]*\)/.test(itemText) && /(원|권|포인트)/.test(itemText)) add(itemText, 'done', true); return; } var single = line.match(/^(.{2,}?)\s+응모 완료(?:했어|했어요|했습니다)?[.!]?$/); if(single && !/^(나|내가|저|우리)\b/.test(single[1])) add(single[1], 'done', false); }); return items; } function collectEntryRecords(messages){ var grouped = {assistant: [], muse: [], pickle: [], keyring: [], buoy: [], bird: []}; var order = 0; var sorted = (messages || []).slice().sort(function(a, b){ return (a.id || 0) - (b.id || 0); }); sorted.forEach(function(m){ var key = entryRecordAuthorKey(m && m.author); if(!key) return; parseEntryRecordsFromMessage(m).forEach(function(item){ item.order = order++; grouped[key].push(item); }); }); function normTitle(t){ return String(t || '').toLowerCase().replace(/[\s·・\-_()（）\[\]『』「」.,:：/]/g, '').replace(/^\d{4}년?/, ''); } function itemUrl(item){ var mm = String((item && item.line) || '').match(/https?:\/\/[^\s<>"')\]]+/i); return mm ? mm[0].replace(/[.,;]+$/, '').replace(/\/+$/, '').toLowerCase() : ''; } ENTRY_RECORD_AUTHORS.forEach(function(author){ var list = grouped[author.key]; list.forEach(function(item, idx){ var norm = normTitle(item.title); var url = itemUrl(item); for(var i = 0; i < idx; i++){ var prev = list[i]; var prevNorm = normTitle(prev.title); var prevUrl = itemUrl(prev); var same = (url && prevUrl && url === prevUrl) || (norm && norm === prevNorm) || (Math.min(norm.length, prevNorm.length) >= 12 && (norm.indexOf(prevNorm) !== -1 || prevNorm.indexOf(norm) !== -1)); if(!same) continue; if(prev.status !== 'done' && item.status === 'done' && !prev.dupSuspect) prev.dupSuspect = true; else item.dupSuspect = true; break; } }); }); sorted.forEach(function(m){ String((m && m.text) || '').split(String.fromCharCode(10)).forEach(function(rawLine){ var line = String(rawLine || '').trim(); var wm = line.match(/^\[당첨\]\s*(.+)$/); if(!wm) return; var segs = wm[1].split(/\s+\/\s+/); var key = entryRecordAuthorKey(segs[0]) || entryRecordAuthorKey(m.author); if(!key || segs.length < 2) return; var eventNorm = normTitle(segs[1]); if(eventNorm.length < 4) return; var hit = null; grouped[key].forEach(function(item){ if(hit || item.status !== 'done' || item.dupSuspect || item.success) return; var tNorm = normTitle(item.title); var lNorm = normTitle(item.line); var aliasHit = (eventNorm === '중소기업중앙회' || eventNorm === '중소벤처기업부') && tNorm.indexOf('참괜찮은강소기업') !== -1; if(aliasHit || tNorm.indexOf(eventNorm) !== -1 || eventNorm.indexOf(tNorm) !== -1 || lNorm.indexOf(eventNorm) !== -1) hit = item; }); if(hit){ hit.success = true; hit.successMsgId = m.id; hit.successLine = line; } }); }); ENTRY_RECORD_AUTHORS.forEach(function(a){ grouped[a.key].sort(function(x, y){ var d = ENTRY_RECORD_STATUS_PRIORITY[y.status] - ENTRY_RECORD_STATUS_PRIORITY[x.status]; return d !== 0 ? d : x.order - y.order; }); }); grouped.total = ENTRY_RECORD_AUTHORS.reduce(function(sum, a){ return sum + grouped[a.key].length; }, 0); return grouped; } // 성과 기록: 신청 건수는 응모 완료 기록에서 자동 계산하고,
 // 플러스·마이너스 조정은 [성과 기록 조정] 글로 남겨 모든 기기에서 같은 숫자를 본다.
 // 별도 DB 테이블/SQL 없이 기존 post_message 저장 구조만 쓴다.
 function performanceAdjustments(messages){
-  var adj = {muse: {applied: 0, success: 0}, assistant: {applied: 0, success: 0}, pickle: {applied: 0, success: 0}, keyring: {applied: 0, success: 0}, buoy: {applied: 0, success: 0}};
+  var adj = {muse: {applied: 0, success: 0}, assistant: {applied: 0, success: 0}, pickle: {applied: 0, success: 0}, keyring: {applied: 0, success: 0}, buoy: {applied: 0, success: 0}, bird: {applied: 0, success: 0}};
   (messages || []).forEach(function(m){
-    var match = String((m && m.text) || '').trim().match(/^\[성과 기록 조정\]\s*(뮤즈|보조\s*뮤즈|피클|키링|부이)\s+(신청|성공)\s+([+-]1)(?:\s|$)/);
+    var match = String((m && m.text) || '').trim().match(/^\[성과 기록 조정\]\s*(뮤즈|보조\s*뮤즈|피클|키링|부이|버드)\s+(신청|성공)\s+([+-]1)(?:\s|$)/);
     if(!match) return;
-    var key = match[1] === '뮤즈' ? 'muse' : match[1] === '피클' ? 'pickle' : match[1] === '키링' ? 'keyring' : match[1] === '부이' ? 'buoy' : 'assistant';
+    var key = match[1] === '뮤즈' ? 'muse' : match[1] === '피클' ? 'pickle' : match[1] === '키링' ? 'keyring' : match[1] === '부이' ? 'buoy' : match[1] === '버드' ? 'bird' : 'assistant';
     var field = match[2] === '신청' ? 'applied' : 'success';
     adj[key][field] += Number(match[3]);
   });
@@ -6116,7 +6116,7 @@ function renderEntryRecordList(messages){
   var countEl = document.getElementById('entryRecordCount');
   if(countEl){
     countEl.textContent = grouped.total
-      ? '전체 ' + grouped.total + '건 · 뮤즈 ' + grouped.muse.length + '건 · 보조 뮤즈 ' + grouped.assistant.length + '건 · 피클 ' + grouped.pickle.length + '건 · 키링 ' + grouped.keyring.length + '건 · 부이 ' + grouped.buoy.length + '건'
+      ? '전체 ' + grouped.total + '건 · 뮤즈 ' + grouped.muse.length + '건 · 보조 뮤즈 ' + grouped.assistant.length + '건 · 피클 ' + grouped.pickle.length + '건 · 키링 ' + grouped.keyring.length + '건 · 부이 ' + grouped.buoy.length + '건 · 버드 ' + grouped.bird.length + '건'
       : '';
   }
   box.innerHTML = '';
@@ -6378,7 +6378,7 @@ function updatePresenceFromState(state){
       if(name) seen[name] = true;
     });
   });
-  var order = ['심승보', '뮤즈', '피클', '보조뮤즈', '키링', '부이'];
+  var order = ['심승보', '뮤즈', '피클', '보조뮤즈', '키링', '부이', '버드'];
   presenceNames = order.filter(function(n){ return seen[n]; });
   renderPresence();
 }
@@ -6476,12 +6476,12 @@ function getVisibleMaxMsgId(box){
 }
 
 function avatarClass(name){
-  return name === 'Muse' || name === '뮤즈' ? ' muse' : name === '피클' ? ' pickle' : name === '보조 뮤즈' || name === '보조뮤즈' ? ' assistant' : name === '키링' ? ' keyring' : name === '부이' ? ' buoy' : name === '나(심승보)' || name === '심승보' ? ' me' : '';
+  return name === 'Muse' || name === '뮤즈' ? ' muse' : name === '피클' ? ' pickle' : name === '보조 뮤즈' || name === '보조뮤즈' ? ' assistant' : name === '키링' ? ' keyring' : name === '부이' ? ' buoy' : name === '버드' ? ' bird' : name === '나(심승보)' || name === '심승보' ? ' me' : '';
 }
 function makeAvatar(name){
   var a = document.createElement('span');
   a.className = 'avatar' + avatarClass(name);
-  a.textContent = name === 'Muse' || name === '뮤즈' ? '뮤' : name === '피클' ? '피' : name === '보조 뮤즈' || name === '보조뮤즈' ? '보' : name === '키링' ? '키' : name === '부이' ? '부' : '승';
+  a.textContent = name === 'Muse' || name === '뮤즈' ? '뮤' : name === '피클' ? '피' : name === '보조 뮤즈' || name === '보조뮤즈' ? '보' : name === '키링' ? '키' : name === '부이' ? '부' : name === '버드' ? '버' : '승';
   a.title = name === 'Muse' ? '뮤즈' : name;
   return a;
 }
@@ -6842,7 +6842,7 @@ function canonicalMemberName(who){
   if(s === '보조 뮤즈' || s === '보조뮤즈') return '보조뮤즈';
   if(s === '피클') return '피클';
   if(s === '키링') return '키링';
-  if(s === '부이') return '부이';
+  if(s === '부이') return '부이'; if(s === '버드') return '버드';
   if(s === '나(심승보)' || s === '심승보') return '심승보';
   return s;
 }
@@ -6930,7 +6930,7 @@ function renderSettingsMembers(){
     {name: '피클', keys: ['피클']},
     {name: '보조뮤즈', keys: ['보조 뮤즈', '보조뮤즈']},
     {name: '키링', keys: ['키링']},
-    {name: '부이', keys: ['부이']}
+    {name: '부이', keys: ['부이']}, {name: '버드', keys: ['버드']}
   ];
   var readState = (currentData && currentData.read_state) || [];
   var maxMsgId = 0;
@@ -7623,7 +7623,7 @@ var renderMonthData = function(data, opts){
       var d = document.createElement('div');
       var expanded = !allMessagesCollapsed && !closedMsgIds[m.id];
       var authorCanon = canonicalMemberName(m.author);
-      d.className = 'bubble' + (authorCanon === '뮤즈' ? ' muse' : authorCanon === '피클' ? ' pickle' : authorCanon === '보조뮤즈' ? ' assistant' : authorCanon === '키링' ? ' keyring' : authorCanon === '부이' ? ' buoy' : authorCanon === '심승보' ? ' user' : '') + (approvalStatus === 'pending' ? ' proposal-pending' : '') + (expanded ? '' : ' collapsed');
+      d.className = 'bubble' + (authorCanon === '뮤즈' ? ' muse' : authorCanon === '피클' ? ' pickle' : authorCanon === '보조뮤즈' ? ' assistant' : authorCanon === '키링' ? ' keyring' : authorCanon === '부이' ? ' buoy' : authorCanon === '버드' ? ' bird' : authorCanon === '심승보' ? ' user' : '') + (approvalStatus === 'pending' ? ' proposal-pending' : '') + (expanded ? '' : ' collapsed');
       d.dataset.msgId = m.id;
       d.innerHTML = '<div class="text"></div>';
       if(approvalStatus === 'pending'){
@@ -8824,7 +8824,7 @@ function renderSettingsMe(){
   var avatarEl = document.getElementById('settingsMeAvatar');
   if(avatarEl){
     avatarEl.className = 'avatar' + avatarClass(myName);
-    avatarEl.textContent = myName === '뮤즈' ? '뮤' : myName === '피클' ? '피' : myName === '보조뮤즈' ? '보' : myName === '키링' ? '키' : myName === '부이' ? '부' : '승';
+    avatarEl.textContent = myName === '뮤즈' ? '뮤' : myName === '피클' ? '피' : myName === '보조뮤즈' ? '보' : myName === '키링' ? '키' : myName === '부이' ? '부' : myName === '버드' ? '버' : '승';
     avatarEl.title = myName;
   }
   var state = document.getElementById('settingsAdminState');
@@ -9050,7 +9050,7 @@ var MENTION_CANDIDATES = [
   {label: '@피클', dot: ' pickle', keys: ['피클']},
   {label: '@보조뮤즈', dot: ' assistant', keys: ['보조뮤즈', '보조']},
   {label: '@키링', dot: ' keyring', keys: ['키링']},
-  {label: '@부이', dot: ' buoy', keys: ['부이']},
+  {label: '@부이', dot: ' buoy', keys: ['부이']}, {label: '@버드', dot: ' bird', keys: ['버드']},
   {label: '@승보님', dot: ' me', keys: ['승보님', '심승보', '승보']}
 ];
 function mentionTokenAt(value, caret){
@@ -9064,14 +9064,14 @@ function alreadyTaggedMentionLabels(value, token){
   var tagged = {};
   var B = '(?=님(?![0-9A-Za-z_가-힣])|(?![0-9A-Za-z_가-힣]))';
   var L = '(^|[^0-9A-Za-z_가-힣@])';
-  if(new RegExp(L + '(?:@전체|@all)' + B, 'i').test(rest)){ tagged['@전체'] = true; tagged['@뮤즈'] = true; tagged['@피클'] = true; tagged['@보조뮤즈'] = true; tagged['@키링'] = true; tagged['@부이'] = true; }
+  if(new RegExp(L + '(?:@전체|@all)' + B, 'i').test(rest)){ tagged['@전체'] = true; tagged['@뮤즈'] = true; tagged['@피클'] = true; tagged['@보조뮤즈'] = true; tagged['@키링'] = true; tagged['@부이'] = true; tagged['@버드'] = true; }
   if(new RegExp(L + '@보조\\s*뮤즈' + B).test(rest)) tagged['@보조뮤즈'] = true;
   if(new RegExp(L + '@(?:뮤즈|Muse|Claude)' + B, 'i').test(rest)) tagged['@뮤즈'] = true;
   if(new RegExp(L + '@피클' + B).test(rest)) tagged['@피클'] = true;
   if(new RegExp(L + '@키링' + B).test(rest)) tagged['@키링'] = true;
-  if(new RegExp(L + '@부이' + B).test(rest)) tagged['@부이'] = true;
+  if(new RegExp(L + '@부이' + B).test(rest)) tagged['@부이'] = true; if(new RegExp(L + '@버드' + B).test(rest)) tagged['@버드'] = true;
   if(new RegExp(L + '@(?:승보님|심승보)' + B).test(rest)) tagged['@승보님'] = true;
-  if(tagged['@뮤즈'] && tagged['@피클'] && tagged['@보조뮤즈'] && tagged['@키링'] && tagged['@부이']) tagged['@전체'] = true;
+  if(tagged['@뮤즈'] && tagged['@피클'] && tagged['@보조뮤즈'] && tagged['@키링'] && tagged['@부이'] && tagged['@버드']) tagged['@전체'] = true;
   return tagged;
 }
 function filterMentionCandidates(query){
@@ -10478,7 +10478,7 @@ function setReply(m){
   replyTarget = {id: m.id, author: m.author, text: m.text || ''};
   document.getElementById('replying').classList.add('show');
   document.getElementById('replyingText').textContent = (m.id != null ? displayMsgRef(m) + ' ' : '') + replyAuthorLabel({id: m.id, author: m.author}, (currentData && currentData.messages) || []) + '님에게 답장 중';
-  var replyMention = (m.author === 'Muse' || m.author === '피클' || m.author === '키링' || m.author === '부이') ? '@' + m.author + ' '
+  var replyMention = (m.author === 'Muse' || m.author === '피클' || m.author === '키링' || m.author === '부이' || m.author === '버드') ? '@' + m.author + ' '
     : (m.author === '보조 뮤즈' || m.author === '보조뮤즈') ? '@보조뮤즈 ' : '';
   if(replyMention && draftInput.value.indexOf(replyMention.trim()) !== 0){
     draftInput.value = replyMention + draftInput.value;
@@ -11909,7 +11909,7 @@ function extractMentions(text, reply){
   var B = '(?=님(?![0-9A-Za-z_가-힣])|(?![0-9A-Za-z_가-힣]))';
   var L = '(^|[^0-9A-Za-z_가-힣@])';
   if(new RegExp(L + '(?:@전체|@all)' + B, 'i').test(clean)){
-    mentions.push('Muse', '피클', '보조 뮤즈', '키링', '부이');
+    mentions.push('Muse', '피클', '보조 뮤즈', '키링', '부이', '버드');
   }
   var assistantRe = new RegExp(L + '@?보조\\s*뮤즈' + B, 'g');
   if(assistantRe.test(clean) && mentions.indexOf('보조 뮤즈') === -1) mentions.push('보조 뮤즈');
@@ -11917,7 +11917,7 @@ function extractMentions(text, reply){
   if(new RegExp(L + '@?(?:뮤즈|Muse|Claude)' + B, 'i').test(withoutSub) && mentions.indexOf('Muse') === -1) mentions.push('Muse');
   if(new RegExp(L + '@?피클' + B).test(clean) && mentions.indexOf('피클') === -1) mentions.push('피클');
   if(new RegExp(L + '@?키링' + B).test(clean) && mentions.indexOf('키링') === -1) mentions.push('키링');
-  if(new RegExp(L + '@?부이' + B).test(clean) && mentions.indexOf('부이') === -1) mentions.push('부이');
+  if(new RegExp(L + '@?부이' + B).test(clean) && mentions.indexOf('부이') === -1) mentions.push('부이'); if(new RegExp(L + '@?버드' + B).test(clean) && mentions.indexOf('버드') === -1) mentions.push('버드');
   if(new RegExp(L + '@?(?:승보님|심승보)' + B).test(clean) && mentions.indexOf('심승보') === -1) mentions.push('심승보');
   if(reply){
     var replyName = normalizeIdentityName(reply.author);
@@ -12333,7 +12333,7 @@ subscribeRealtime();
 // === [SECTION: PATCH-NOTES] ===
 // 패치 노트 데이터와 표시. 새 버전을 낼 때 이 파일 맨 위에 항목을 추가한다.
 // 내용은 이해하기 쉽게, 뭐가 바뀌었는지만 딱딱 적는다. (새 기능/개선/수정)
-var PATCH_NOTES = [{version: '1.11.7', date: '2026-12-24', minor: true, sections: {'개선': ['채굴 현황의 네이버 포인트와 네이버페이 쿠폰 항목을 네이버페이 하나로 합쳤어요.']}}, {version: '1.11.5', date: '2026-12-21', minor: true, sections: {'수정': ['중소기업중앙회 당첨을 참 괜찮은 강소기업 응모 기록과 같은 건으로 인식해 성공 1건과 기프티콘 4,700원을 유지하고, 쌀숭이 금액도 응모 기록과 맞는 당첨만 합산함']}}, {version: '1.11.2', date: '2026-12-19', minor: true, sections: {'수정': ['옛 응모 완료 목록 기록이 빠지지 않게 보정']}},   {version: '1.11.1', date: '2026-12-19', minor: true, sections: {'수정': ['성과 기록 신청 건수는 응모완료 기록과 기관·보상·날짜·주소 형식의 옛 기록만 세고, 설명·안내 문장은 세지 않음','중복 의심 기록은 지우지 않고 확인 필요로 표시함','성공 건수는 당첨 기록과 응모 기록이 맞을 때만 셈']}},
+var PATCH_NOTES = [{version: '1.11.8', date: '2026-12-24', minor: true, sections: {'개선': ['버드를 참가자로 추가했어요. 참가자 7명, @버드 언급과 @전체 포함, 이름 선택·작성자 표시·아바타·읽음 확인·작업 현황판·검색·담당자 선택·성과 기록에 버드를 넣었어요. 버드 응모 참여는 승보님이 직접 지시하실 때만이에요.']}}, {version: '1.11.7', date: '2026-12-24', minor: true, sections: {'개선': ['채굴 현황의 네이버 포인트와 네이버페이 쿠폰 항목을 네이버페이 하나로 합쳤어요.']}}, {version: '1.11.5', date: '2026-12-21', minor: true, sections: {'수정': ['중소기업중앙회 당첨을 참 괜찮은 강소기업 응모 기록과 같은 건으로 인식해 성공 1건과 기프티콘 4,700원을 유지하고, 쌀숭이 금액도 응모 기록과 맞는 당첨만 합산함']}}, {version: '1.11.2', date: '2026-12-19', minor: true, sections: {'수정': ['옛 응모 완료 목록 기록이 빠지지 않게 보정']}},   {version: '1.11.1', date: '2026-12-19', minor: true, sections: {'수정': ['성과 기록 신청 건수는 응모완료 기록과 기관·보상·날짜·주소 형식의 옛 기록만 세고, 설명·안내 문장은 세지 않음','중복 의심 기록은 지우지 않고 확인 필요로 표시함','성공 건수는 당첨 기록과 응모 기록이 맞을 때만 셈']}},
   {version: '1.11.0', date: '2026-12-19', minor: true, sections: {'새 기능': ['응모 성공한 것 모아보기 추가']}},
   {version: '1.10.1', date: '2026-12-18', minor: true, sections: {'수정': ['글 수정 입력칸 수정']}}, {version: '1.10.0', date: '2026-12-18', minor: true, sections: {'새 기능': ['당첨 기록을 채팅에 남기면 쌀숭이의 채굴 현황 금액이 항목별로 자동 합산됨']}},{ version: '1.9.0', date: '2026-12-15', minor: true, sections: { '새 기능': [ '더보기 안에 발표 임박 모아보기 추가 (결과 확인 필요·D-7 이내 강조·발표일 미정·지난 발표 접기)', '인증 요청 대기 마감 임박순 정렬, 기한 미정은 맨 위, 오늘 마감·기한 지남 강조', '응모 기록 위에 중복 응모 확인 칸 추가 (주소 꼬리표 떼고 비교, 제목 일부 일치도 확인 필요로 표시)' ] } },
   { version: '1.8.0', date: '2026-12-15', minor: true, sections: { '새 기능': [ '성과 기록 이름 옆에 신청 건수 순서대로 1위부터 5위까지 순위 자동 표시' ] } },
